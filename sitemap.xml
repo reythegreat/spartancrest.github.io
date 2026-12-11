@@ -1,19 +1,40 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
   <url>
-    <loc>https://reythegreat.github.io/spartancrest.github.io/</loc>
+       <loc>https://reythegreat.github.io/spartancrest.github.io/</loc>
+       <lastmod>2026-12-11T03:15:15+00:00</lastmod>
+       <priority>1.0000</priority>
   </url>
   <url>
-    <loc>https://reythegreat.github.io/spartancrest.github.io/about_us.html</loc>
+       <loc>https://reythegreat.github.io/spartancrest.github.io/index.html</loc>
+       <lastmod>2026-12-11T03:15:15+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://reythegreat.github.io/spartancrest.github.io/services.html</loc>
+       <loc>https://reythegreat.github.io/spartancrest.github.io/about_us.html</loc>
+       <lastmod>2026-12-11T03:15:15+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://reythegreat.github.io/spartancrest.github.io/properties.html</loc>
+       <loc>https://reythegreat.github.io/spartancrest.github.io/services.html</loc>
+       <lastmod>2026-12-11T03:15:15+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://reythegreat.github.io/spartancrest.github.io/contact.html</loc>
+       <loc>https://reythegreat.github.io/spartancrest.github.io/properties.html</loc>
+       <lastmod>2026-12-11T03:15:15+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://reythegreat.github.io/spartancrest.github.io/contact.html</loc>
+       <lastmod>2026-12-11T03:15:15+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://reythegreat.github.io/spartancrest.github.io/image_upload.html</loc>
+       <lastmod>2026-12-11T03:15:15+00:00</lastmod>
+       <priority>0.6400</priority>
   </url>
 </urlset>
