@@ -1,0 +1,40 @@
+SPARTAN CREST Realty and Appraisal Property Browser — PHP and MySQL files
+
+Files in this folder
+- properties.html: public search and property listing page (matches the homepage navigation)
+- property_browser.html: alternate copy of the listing page
+- property_detail.php: single-property detail page with photo gallery and broker inquiry form
+- image_upload.html: admin photo upload form
+- index.php: sends the project root to the browser page
+- api.php: JSON API for listing, searching, and property CRUD
+- upload_image.php: authenticated image upload endpoint
+- submit_inquiry.php: saves visitor inquiries to the database
+- config.php: MySQL connection and private admin token setting
+- property_browser.sql: database and tables schema
+- property_images.sql: image-table migration for an already-created database
+- property_inquiries.sql: inquiry-table migration for an already-created database
+
+Install with XAMPP
+1. Back up the current C:\xampp\htdocs\property_browser files.
+2. Copy these files into C:\xampp\htdocs\property_browser, replacing the matching files.
+3. Start Apache and MySQL in the XAMPP Control Panel. This PHP setup uses Apache/MySQL; do not run server.py for this version.
+4. Open http://localhost/phpmyadmin, choose Import, select property_browser.sql, then click Import/Go. If the properties table already exists, import property_images.sql and property_inquiries.sql instead to add the supporting tables without recreating the property table.
+5. Check the MySQL host, port, username, and password in config.php. The defaults match a common local XAMPP setup.
+6. To enable add/edit/delete API calls, set $adminToken in config.php to a private random string at least 24 characters long. Leave it empty to keep write actions disabled. Keep the token out of browser code.
+7. Open http://localhost/property_browser/.
+8. To upload a property photo, open http://localhost/property_browser/image_upload.html, enter the property's numeric ID and the admin token you configured in config.php, then choose a JPG, PNG, or WebP image (up to 5 MB).
+
+The properties page requests GET api.php?action=properties and understands the JSON response envelope returned by api.php. Each listing links to property_detail.php?id=PROPERTY_ID. The detail page reads the listing and gallery from MySQL and saves visitor messages to property_inquiries; view new messages in phpMyAdmin by opening that table.
+
+Uploaded photos are stored under uploads/properties and their paths are saved in property_images. The property browser shows the primary photo, or the first uploaded photo if no primary is set. Only JPG, PNG, and WebP are accepted; the upload handler checks the file content, limits uploads to 5 MB, and creates randomized filenames. PHP's upload_max_filesize and post_max_size settings in php.ini must allow a 5 MB upload.
+
+API routes
+- GET api.php?action=properties&q=...&type=...&min_price=...&max_price=...&limit=20&offset=0
+- GET api.php?action=property&id=1
+- POST api.php?action=property (JSON property object; requires Authorization: Bearer <admin token>)
+- PUT api.php?action=property&id=1 (full JSON property object; requires admin token)
+- DELETE api.php?action=property&id=1 (requires admin token)
+
+Property JSON fields use the SQL column names: property_type, property_title, location, land_area, building_floor_area, selling_price, and description. price_per_sqm is calculated from selling_price / land_area when omitted.
+
+No property records are inserted by the schema. Add listings through an authenticated admin client or insert them in phpMyAdmin.

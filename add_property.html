@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <title>Add a Property | SPARTAN CREST Realty and Appraisal</title>
+  <meta name="description" content="Add a property listing to SPARTAN CREST Realty and Appraisal website.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .nav-link.active{color:var(--gold);background:#211b19;border-left-color:var(--gold)}main{min-height:100vh}.admin-hero{min-height:235px}.admin-hero .hero-content{padding:50px 70px}.admin-hero h2{font-size:clamp(38px,4.5vw,58px);margin-bottom:12px}.admin-hero .hero-text{font-size:16px}.admin-section{background:var(--beige);min-height:60vh}.admin-section .section-heading{margin-bottom:26px}.admin-section .section-heading h2{font-size:clamp(36px,4vw,50px)}
+    .admin-panel{max-width:920px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--maroon);box-shadow:0 12px 35px rgba(40,25,15,.07);padding:30px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.admin-field{margin-bottom:18px}.admin-field label{display:block;margin:0 0 7px;font-size:13px;font-weight:700}.admin-field input,.admin-field select,.admin-field textarea{display:block;width:100%;border:1px solid var(--line);background:white;padding:12px 13px;color:var(--black);font:14px "DM Sans",sans-serif}.admin-field input,.admin-field select{height:47px}.admin-field textarea{min-height:112px;resize:vertical}.admin-field input:focus,.admin-field select:focus,.admin-field textarea:focus{outline:2px solid #d6a72c66;border-color:var(--deep-gold)}.full{grid-column:1/-1}.admin-hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px}.admin-submit{width:100%;font:700 15px "DM Sans",sans-serif}.admin-submit:disabled{opacity:.6;cursor:wait}.admin-result{display:none;margin-top:18px;padding:15px 17px;font-size:14px;line-height:1.6}.admin-result.ok{display:block;background:#edf4e8;border-left:4px solid #315b45;color:#315b45}.admin-result.bad{display:block;background:#f9e9e6;border-left:4px solid #641a27;color:#641a27}.admin-result a{color:inherit;font-weight:700}.token-notice{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:20px;color:var(--muted);font-size:13px;line-height:1.6}
+    @media(max-width:900px){.admin-hero .hero-content{padding:70px 28px}.admin-panel{max-width:100%}}
+    @media(max-width:560px){.admin-hero .hero-content{padding:76px 24px 40px}.admin-hero h2{font-size:39px}.admin-section{padding-left:20px;padding-right:20px}.admin-panel{padding:21px}.admin-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark"><img src="Brand%20Icon.png" alt="SPARTAN CREST Realty and Appraisal logo" width="45" height="45"></div><div><h1>SPARTAN CREST</h1><span>Realty and Appraisal</span></div></div>
+    <nav aria-label="Main navigation">
+      <a href="homepage.html" class="nav-link">⌂ <span>Home</span></a>
+      <a href="about_us.html" class="nav-link">◈ <span>About Us</span></a>
+      <a href="services.html" class="nav-link">◆ <span>Services</span></a>
+      <a href="properties.html" class="nav-link active" aria-current="page">▦ <span>Properties</span></a>
+      <a href="contact.html" class="nav-link">✉ <span>Contact</span></a>
+    </nav>
+    <div class="sidebar-footer"><p>“we help build empires,<br>one property at a time”</p></div>
+  </aside>
+  <main>
+    <section class="hero admin-hero"><div class="hero-content"><p class="eyebrow">SPARTAN CREST REALTY AND APPRAISAL · ADMIN</p><h2>Add a Property.<br><em>Open a New Door.</em></h2><p class="hero-text">Enter the listing details, save the property, then add its photos.</p></div></section>
+    <section class="section admin-section">
+      <div class="section-heading"><p class="eyebrow">PROPERTY MANAGEMENT</p><h2>New <span>Listing</span></h2></div>
+      <div class="admin-panel">
+        <div class="admin-field"><label for="token">Admin token</label><input id="token" type="password" autocomplete="current-password" placeholder="Enter the token configured in config.php" required><div class="admin-hint">The token is sent to the API for this request only. It is not included in the page or saved in your browser.</div></div>
+        <form id="property-form">
+          <div class="admin-grid">
+            <div class="admin-field"><label for="property-type">Property type</label><select id="property-type" name="property_type" required><option value="">Choose a type</option><option value="agricultural">Agricultural</option><option value="house & lot">House &amp; Lot</option><option value="lot only">Lot Only</option><option value="condominium">Condominium</option><option value="commercial">Commercial</option></select></div>
+            <div class="admin-field"><label for="property-title">Property name / title</label><input id="property-title" name="property_title" type="text" maxlength="200" required placeholder="e.g. Sunrise Garden Home"></div>
+            <div class="admin-field full"><label for="location">Location</label><input id="location" name="location" type="text" maxlength="255" required placeholder="Barangay, city, province"></div>
+            <div class="admin-field"><label for="land-area">Land area (sqm)</label><input id="land-area" name="land_area" type="number" min="0.01" step="0.01" placeholder="e.g. 120"></div>
+            <div class="admin-field"><label for="building-area">Building floor area (sqm)</label><input id="building-area" name="building_floor_area" type="number" min="0.01" step="0.01" placeholder="e.g. 95"></div>
+            <div class="admin-field"><label for="selling-price">Selling price (PHP)</label><input id="selling-price" name="selling_price" type="number" min="0" step="0.01" required placeholder="e.g. 6500000"></div>
+            <div class="admin-field"><label for="price-per-sqm">Price per sqm (optional)</label><input id="price-per-sqm" name="price_per_sqm" type="number" min="0" step="0.01" placeholder="Calculated from land area if blank"></div>
+            <div class="admin-field full"><label for="description">Description</label><textarea id="description" name="description" maxlength="10000" placeholder="Describe the property, features, access, or nearby amenities"></textarea></div>
+          </div>
+          <button class="btn btn-gold admin-submit" id="save" type="submit">Save Property</button>
+        </form>
+        <div class="admin-result" id="result" role="status"></div>
+      </div>
+    </section>
+    <footer><div><strong>SPARTAN CREST Realty and Appraisal</strong><br><small>we help build empires, one property at a time</small></div><small>© <span id="year"></span> SPARTAN CREST Realty and Appraisal. All rights reserved.</small></footer>
+  </main>
+  <script>
+    const form=document.querySelector('#property-form'),result=document.querySelector('#result'),save=document.querySelector('#save');
+    document.querySelector('#year').textContent=new Date().getFullYear();
+    function showError(message){result.className='admin-result bad';result.textContent=message;}
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();result.className='admin-result';result.replaceChildren();
+      const token=document.querySelector('#token').value.trim();if(!token){showError('Enter the admin token first.');return;}
+      const data=new FormData(form),payload={};
+      for(const key of ['property_type','property_title','location','description'])payload[key]=String(data.get(key)||'').trim();
+      for(const key of ['land_area','building_floor_area','selling_price','price_per_sqm']){const value=String(data.get(key)||'').trim();if(value!=='')payload[key]=Number(value);}
+      save.disabled=true;save.textContent='Saving…';
+      try{
+        const response=await fetch('api.php?action=property',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify(payload)});
+        const raw=await response.text();let answer;try{answer=JSON.parse(raw);}catch{throw new Error(raw.trimStart().startsWith('<?php')?'PHP is not being executed. Open this page through XAMPP Apache, not Live Server or a file:// URL.':'The API returned a non-JSON response. Check that api.php is running through XAMPP.');}
+        if(!response.ok||!answer.success)throw new Error(answer.message||'Could not save the property.');
+        const propertyId=answer.data?.id;if(!propertyId)throw new Error('The property saved, but the API did not return its ID.');
+        result.className='admin-result ok';result.append(document.createTextNode(`Property saved successfully (ID ${propertyId}). `));
+        const photoLink=document.createElement('a');photoLink.href=`image_upload.html?property_id=${encodeURIComponent(propertyId)}`;photoLink.textContent='Upload property photos';result.append(photoLink);
+        const listingLink=document.createElement('a');listingLink.href='property_detail.php?id='+encodeURIComponent(propertyId);listingLink.textContent='View property page';result.append(document.createTextNode(' · '),listingLink);
+        form.reset();
+      }catch(error){showError(error.message||'Could not save the property. Check the API and database connection.');}
+      finally{save.disabled=false;save.textContent='Save Property';}
+    });
+    const menuBtn=document.querySelector('#menuBtn'),sidebar=document.querySelector('#sidebar');menuBtn.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{sidebar.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+  </script>
+</body>
+</html>

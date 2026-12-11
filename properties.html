@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <title>Properties | SPARTAN CREST Realty and Appraisal</title>
+  <meta name="description" content="Search property listings from SPARTAN CREST Realty and Appraisal.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .nav-link.active{color:var(--gold);background:#211b19;border-left-color:var(--gold)}
+    main{min-height:100vh}.browser-hero{min-height:355px}.browser-hero .hero-content{max-width:900px;padding-top:66px;padding-bottom:66px}.browser-hero h2{font-size:clamp(42px,5vw,64px);margin-bottom:17px}.browser-hero .hero-text{font-size:17px}.hero-actions{flex-wrap:wrap}
+    .listing-section{min-height:60vh}.listing-section .section-heading{margin-bottom:32px}.listing-section .section-heading h2{font-size:clamp(38px,4vw,54px)}
+    .property-tools{flex-wrap:wrap;align-items:center}.property-tools input,.property-tools select{min-width:145px}.property-tools input[type=search]{min-width:220px}.property-tools .search-submit{background:var(--maroon);color:white;border:0;padding:15px 23px;font:700 14px "DM Sans",sans-serif;cursor:pointer}.property-tools .search-submit:hover{background:var(--maroon-dark)}
+    .property-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.property-card{padding:0;border-top:4px solid var(--maroon);min-width:0}.property-img{height:215px;position:relative;overflow:hidden;padding:0}.property-img img{width:100%;height:100%;object-fit:cover;display:block}.property-img .no-photo{height:100%;display:grid;place-items:center;padding:16px;text-align:center}.property-img .type-badge{position:absolute;top:13px;left:13px;background:var(--white);color:var(--maroon);padding:7px 10px;font:700 10px "DM Sans",sans-serif;letter-spacing:1px;text-transform:uppercase}.property-body{padding:20px 21px 22px}.property-body h3{font-size:22px;line-height:1.25;min-height:54px;margin:8px 0}.property-body .location{min-height:20px}.property-body .price{margin:13px 0 10px}.property-body .details{line-height:1.65}.property-body .price-per{display:block;color:var(--muted);font-size:12px;margin-top:4px}.listing-count{color:var(--muted);margin:-16px 0 24px;font-size:14px}.no-results{grid-column:1/-1;padding:36px 0}.browser-pager{display:flex;justify-content:center;align-items:center;gap:16px;padding-top:30px;color:var(--muted)}.browser-pager button{border:1px solid var(--line);background:var(--white);padding:11px 16px;font:600 14px "DM Sans",sans-serif;color:var(--maroon);cursor:pointer}.browser-pager button:disabled{opacity:.4;cursor:default}.browser-pager[hidden]{display:none!important}.browser-error{background:#fff8f4;border-left:4px solid var(--maroon);padding:18px;color:var(--muted);grid-column:1/-1}.upload-link{font-size:13px!important}.menu-btn{color:var(--black)}
+    @media(max-width:900px){.property-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.browser-hero{min-height:340px}.property-tools input[type=search]{flex-basis:100%}}
+    @media(max-width:560px){.browser-hero{min-height:365px}.browser-hero .hero-content{padding:78px 24px 48px}.browser-hero h2{font-size:42px}.property-grid{grid-template-columns:1fr}.property-tools{gap:9px}.property-tools input,.property-tools select,.property-tools .search-submit{width:100%}.listing-section{padding-left:20px;padding-right:20px}.browser-pager{gap:8px}.browser-pager button{padding:10px 12px}}
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img src="Brand%20Icon.png" alt="SPARTAN CREST Realty and Appraisal logo" width="45" height="45"></div>
+      <div><h1>SPARTAN CREST</h1><span>Realty and Appraisal</span></div>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="homepage.html" class="nav-link">⌂ <span>Home</span></a>
+      <a href="about_us.html" class="nav-link">◈ <span>About Us</span></a>
+      <a href="services.html" class="nav-link">◆ <span>Services</span></a>
+      <a href="properties.html" class="nav-link active" aria-current="page">▦ <span>Properties</span></a>
+      <a href="contact.html" class="nav-link">✉ <span>Contact</span></a>
+      <a href="image_upload.html" class="nav-link upload-link">↥ <span>Upload Photos</span></a>
+    </nav>
+    <div class="sidebar-footer"><p>“we help build empires,<br>one property at a time”</p></div>
+  </aside>
+
+  <main>
+    <section class="hero browser-hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">SPARTAN CREST REALTY AND APPRAISAL</p>
+        <h2>Find a Property.<br><em>Build Your Empire.</em></h2>
+        <p class="hero-text">Explore agricultural land, homes, condominiums, and commercial properties with SPARTAN CREST Realty and Appraisal.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#available-properties">Browse Listings</a><a class="btn btn-outline" href="contact.html">Talk to Our Team</a></div>
+      </div>
+    </section>
+
+    <section class="section properties listing-section" id="available-properties">
+      <div class="section-heading">
+        <p class="eyebrow">FIND YOUR NEXT OPPORTUNITY</p>
+        <h2>Available <span>Properties</span></h2>
+      </div>
+      <form class="property-tools" id="filters">
+        <input id="q" name="q" type="search" placeholder="Search property or location…" aria-label="Search property or location">
+        <select id="type" name="type" aria-label="Property type">
+          <option value="">All Property Types</option>
+          <option value="agricultural">Agricultural</option>
+          <option value="house &amp; lot">House &amp; Lot</option>
+          <option value="lot only">Lot Only</option>
+          <option value="condominium">Condominium</option>
+          <option value="commercial">Commercial</option>
+        </select>
+        <input id="minPrice" name="min_price" type="number" min="0" placeholder="Min. price ₱" aria-label="Minimum price">
+        <input id="maxPrice" name="max_price" type="number" min="0" placeholder="Max. price ₱" aria-label="Maximum price">
+        <button class="search-submit" type="submit">Search</button>
+      </form>
+      <p class="listing-count" id="count" aria-live="polite">Loading available properties…</p>
+      <div class="property-grid" id="propertyGrid" aria-live="polite"></div>
+      <div class="browser-pager" id="pager" hidden>
+        <button id="prev" type="button">← Previous</button><span id="pageLabel"></span><button id="next" type="button">Next →</button>
+      </div>
+    </section>
+    <footer><div><strong>SPARTAN CREST Realty and Appraisal</strong><br><small>we help build empires, one property at a time</small></div><small>© <span id="year"></span> SPARTAN CREST Realty and Appraisal. All rights reserved.</small></footer>
+  </main>
+
+  <script>
+    const API='api.php', PAGE_SIZE=9;
+    const form=document.querySelector('#filters'), grid=document.querySelector('#propertyGrid');
+    let page=0, total=0, listings=[];
+    const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const money=value=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:0}).format(Number(value)||0);
+    const area=value=>value==null?'—':`${new Intl.NumberFormat('en-PH',{maximumFractionDigits:0}).format(value)} sqm`;
+    function renderCard(item){
+      const title=item.property_title||'Untitled property';
+      const label=(item.property_type||'Property').replace(/\b\w/g,char=>char.toUpperCase());
+      const image=item.image_path?`<img src="${escapeHtml(item.image_path)}" alt="${escapeHtml(item.alt_text||title)}" loading="lazy">`:`<div class="no-photo">Property photo coming soon</div>`;
+      const pricePer=item.price_per_sqm==null&&Number(item.land_area)>0?Number(item.selling_price)/Number(item.land_area):item.price_per_sqm;
+      return `<article class="property-card"><div class="property-img">${image}<span class="type-badge">${escapeHtml(label)}</span></div><div class="property-body"><span class="tag">FEATURED LISTING</span><h3>${escapeHtml(title)}</h3><p class="location">⌖ ${escapeHtml(item.location||'')}</p><p class="price">${money(item.selling_price)}${pricePer==null?'':`<span class="price-per">${money(pricePer)} per sqm</span>`}</p><p class="details">Land area: ${area(item.land_area)}<br>Building area: ${area(item.building_floor_area)}${item.description?`<br>${escapeHtml(item.description)}`:''}</p><a class="btn btn-gold detail-link" href="property_detail.php?id=${encodeURIComponent(item.id)}">View Property Details</a></div></article>`;
+    }
+    function render(){
+      document.querySelector('#count').textContent=`${total} ${total===1?'property':'properties'} available`;
+      grid.innerHTML=listings.length?listings.map(renderCard).join():'<p class="no-results">No properties match your search. Try adjusting your filters.</p>';
+      const pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+      const pager=document.querySelector('#pager');pager.hidden=total<=PAGE_SIZE;
+      document.querySelector('#prev').disabled=page===0;document.querySelector('#next').disabled=page>=pages-1;
+      document.querySelector('#pageLabel').textContent=`Page ${page+1} of ${pages}`;
+    }
+    async function load(){
+      grid.innerHTML='<p class="no-results">Loading properties…</p>';
+      const params=new URLSearchParams(new FormData(form));params.set('action','properties');params.set('limit',PAGE_SIZE);params.set('offset',page*PAGE_SIZE);
+      try{
+        const response=await fetch(`${API}?${params}`);const raw=await response.text();let result;
+        try{result=JSON.parse(raw);}catch{throw new Error(raw.trimStart().startsWith('<?php')?'PHP is being served as text. Open this page through XAMPP at http://localhost/property_browser/properties.html, not through Live Server or a file:// URL.':'The API returned a non-JSON response. Open the page through XAMPP Apache and check the API URL.');}
+        if(!response.ok||!result.success)throw new Error(result.message||'Unable to retrieve properties.');
+        listings=result.data?.items||[];total=Number(result.data?.total||0);render();
+      }catch(error){
+        document.querySelector('#count').textContent='Listings are temporarily unavailable';
+        grid.innerHTML=`<p class="browser-error">${escapeHtml(error.message||'Could not connect to the property database. Check Apache, MySQL, and the SQL setup.')}</p>`;
+        document.querySelector('#pager').hidden=true;
+      }
+    }
+    form.addEventListener('submit',event=>{event.preventDefault();page=0;load();});
+    document.querySelector('#prev').addEventListener('click',()=>{if(page>0){page--;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
+    document.querySelector('#next').addEventListener('click',()=>{if((page+1)*PAGE_SIZE<total){page++;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
+    const menuBtn=document.querySelector('#menuBtn'),sidebar=document.querySelector('#sidebar');
+    menuBtn.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+    sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{sidebar.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+    document.querySelector('#year').textContent=new Date().getFullYear();
+    load();
+  </script>
+</body>
+</html>

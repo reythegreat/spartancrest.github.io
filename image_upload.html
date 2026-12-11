@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <title>Upload Property Photos | SPARTAN CREST Realty and Appraisal</title>
+  <meta name="description" content="Upload and manage photos for SPARTAN CREST Realty and Appraisal property listings.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .nav-link.active{color:var(--gold);background:#211b19;border-left-color:var(--gold)}
+    main{min-height:100vh}.upload-hero{min-height:245px}.upload-hero .hero-content{padding:54px 70px}.upload-hero h2{font-size:clamp(38px,4.5vw,58px);margin-bottom:12px}.upload-hero .hero-text{font-size:16px}
+    .upload-section{min-height:55vh;background:var(--beige)}.upload-section .section-heading{margin-bottom:25px}.upload-section .section-heading h2{font-size:clamp(36px,4vw,50px)}.upload-panel{max-width:850px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--maroon);box-shadow:0 12px 35px rgba(40,25,15,.07);padding:30px}
+    .upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.upload-field{margin-bottom:19px}.upload-field label{display:block;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--black)}.upload-field input[type=text],.upload-field input[type=number],.upload-field input[type=password]{width:100%;height:48px;border:1px solid var(--line);background:#fff;padding:0 13px;font:inherit;color:var(--black)}.upload-field input:focus{outline:2px solid #d6a72c66;border-color:var(--deep-gold)}.upload-field input[type=file]{width:100%;padding:14px;border:1px dashed #b9aa94;background:#fffdf8;font:inherit}.upload-hint{color:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}.primary-check{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:14px}.primary-check input{width:17px;height:17px;accent-color:var(--maroon)}.upload-submit{width:100%;font:700 15px "DM Sans",sans-serif}.upload-submit:disabled{opacity:.6;cursor:wait}.upload-note{border-top:1px solid var(--line);padding-top:16px;margin:19px 0 0;color:var(--muted);font-size:12px;line-height:1.7}.upload-preview{display:none;max-width:100%;max-height:310px;object-fit:contain;margin-top:14px;background:#eee5d8}.upload-preview.show{display:block}.upload-result{display:none;margin-top:19px;padding:15px 17px;line-height:1.55;font-size:14px}.upload-result.ok{display:block;background:#edf4e8;color:#315b45;border-left:4px solid #315b45}.upload-result.bad{display:block;background:#f9e9e6;color:#641a27;border-left:4px solid #641a27}.upload-result a{color:inherit;font-weight:700}
+    @media(max-width:900px){.upload-hero .hero-content{padding:70px 28px}.upload-panel{max-width:100%}}
+    @media(max-width:560px){.upload-hero{min-height:275px}.upload-hero .hero-content{padding:76px 24px 40px}.upload-hero h2{font-size:39px}.upload-section{padding-left:20px;padding-right:20px}.upload-panel{padding:21px}.upload-grid{grid-template-columns:1fr;gap:0}}
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark"><img src="Brand%20Icon.png" alt="SPARTAN CREST Realty and Appraisal logo" width="45" height="45"></div><div><h1>SPARTAN CREST</h1><span>Realty and Appraisal</span></div></div>
+    <nav aria-label="Main navigation">
+      <a href="homepage.html" class="nav-link">⌂ <span>Home</span></a>
+      <a href="about_us.html" class="nav-link">◈ <span>About Us</span></a>
+      <a href="services.html" class="nav-link">◆ <span>Services</span></a>
+      <a href="properties.html" class="nav-link">▦ <span>Properties</span></a>
+      <a href="contact.html" class="nav-link">✉ <span>Contact</span></a>
+      <a href="image_upload.html" class="nav-link active" aria-current="page">↥ <span>Upload Photos</span></a>
+    </nav>
+    <div class="sidebar-footer"><p>“we help build empires,<br>one property at a time”</p></div>
+  </aside>
+  <main>
+    <section class="hero upload-hero"><div class="hero-content"><p class="eyebrow">SPARTAN CREST REALTY AND APPRAISAL</p><h2>Showcase Your<br><em>Property in Focus.</em></h2><p class="hero-text">Add clear, high-quality photos to help buyers picture their next opportunity.</p></div></section>
+    <section class="section upload-section">
+      <div class="section-heading"><p class="eyebrow">LISTING MANAGEMENT</p><h2>Upload <span>Property Photos</span></h2></div>
+      <div class="upload-panel">
+        <div class="upload-field"><label for="token">Admin token</label><input id="token" type="password" autocomplete="current-password" placeholder="Enter the token configured in config.php" required><div class="upload-hint">Your token is sent with this upload request and is not saved in this page.</div></div>
+        <form id="upload-form" enctype="multipart/form-data">
+          <div class="upload-grid">
+            <div class="upload-field"><label for="property-id">Property ID</label><input id="property-id" name="property_id" type="number" min="1" step="1" required placeholder="Example: 12"></div>
+            <div class="upload-field"><label for="alt-text">Photo description</label><input id="alt-text" name="alt_text" type="text" maxlength="200" placeholder="Front exterior, living room…"></div>
+          </div>
+          <div class="upload-field"><label for="image">Choose an image</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required><div class="upload-hint">JPG, PNG, or WebP. Maximum file size: 100 MB. Upload one photo at a time.</div><img class="upload-preview" id="preview" alt="Selected image preview"></div>
+          <label class="primary-check"><input name="is_primary" type="checkbox" value="1"> Set this as the main property photo</label>
+          <button class="btn btn-gold upload-submit" id="submit" type="submit">Upload Photo</button>
+        </form>
+        <div class="upload-result" id="result" role="status"></div>
+        <p class="upload-note">Uploads require a valid property ID and the admin token configured in <code>config.php</code>. Images are saved in <code>uploads/properties</code>; their paths are recorded in the <code>property_images</code> table.</p>
+      </div>
+    </section>
+    <footer><div><strong>SPARTAN CREST Realty and Appraisal</strong><br><small>we help build empires, one property at a time</small></div><small>© <span id="year"></span> SPARTAN CREST Realty and Appraisal. All rights reserved.</small></footer>
+  </main>
+  <script>
+    const form=document.querySelector('#upload-form'),imageInput=document.querySelector('#image'),preview=document.querySelector('#preview'),result=document.querySelector('#result'),button=document.querySelector('#submit');
+    document.querySelector('#year').textContent=new Date().getFullYear();
+    imageInput.addEventListener('change',()=>{const file=imageInput.files[0];if(!file){preview.removeAttribute('src');preview.classList.remove('show');return;}preview.src=URL.createObjectURL(file);preview.classList.add('show');});
+    form.addEventListener('submit',async event=>{event.preventDefault();result.className='upload-result';result.textContent='';const token=document.querySelector('#token').value.trim();if(!token){result.classList.add('bad');result.textContent='Enter the admin token first.';return;}const data=new FormData(form);button.disabled=true;button.textContent='Uploading…';try{const response=await fetch('upload_image.php',{method:'POST',headers:{Authorization:`Bearer ${token}`},body:data});const payload=await response.json();if(!response.ok||!payload.success)throw new Error(payload.message||'Upload failed.');result.classList.add('ok');const text=document.createTextNode(`${payload.message} `),link=document.createElement('a');link.href=payload.data.url;link.target='_blank';link.rel='noopener';link.textContent='View uploaded image';result.append(text,link);form.reset();preview.removeAttribute('src');preview.classList.remove('show');}catch(error){result.classList.add('bad');result.textContent=error.message||'Could not upload the image. Check Apache, MySQL, the SQL table, and the token.';}finally{button.disabled=false;button.textContent='Upload Photo';}});
+    const menuBtn=document.querySelector('#menuBtn'),sidebar=document.querySelector('#sidebar');menuBtn.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{sidebar.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+  </script>
+</body>
+</html>
