@@ -1,0 +1,49 @@
+
+[
+  {
+    "id": 1,
+    "title": "Residential Lot for Sale",
+    "property_type": "Residential Lot",
+    "status": "For Sale",
+    "location": "Santa Fe, Leyte, Philippines",
+    "price": 1500000,
+    "currency": "PHP",
+    "lot_area_sqm": 150,
+    "floor_area_sqm": 0,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "description": "Sample property description. Replace with actual details.",
+    "features": [
+      "Accessible location",
+      "Near main road",
+      "Clean title"
+    ],
+    "main_image": "properties/images/property-001.jpg",
+    "gallery": [
+      "properties/images/property-001.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Two-Storey Residential House",
+    "property_type": "House and Lot",
+    "status": "For Sale",
+    "location": "Maasin City, Southern Leyte, Philippines",
+    "price": 3500000,
+    "currency": "PHP",
+    "lot_area_sqm": 100,
+    "floor_area_sqm": 120,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "description": "Sample house and lot listing. Replace with actual details.",
+    "features": [
+      "Two-storey building",
+      "Residential neighborhood",
+      "Accessible road"
+    ],
+    "main_image": "properties/images/property-002.jpg",
+    "gallery": [
+      "properties/images/property-002.jpg"
+    ]
+  }
+]
