@@ -63,7 +63,7 @@
       for(const key of ['land_area','building_floor_area','selling_price','price_per_sqm']){const value=String(data.get(key)||'').trim();if(value!=='')payload[key]=Number(value);}
       save.disabled=true;save.textContent='Saving…';
       try{
-        const response=await fetch('api.php?action=property',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify(payload)});
+        const response=await fetch('https://spartan-crest-property-api.berinoyer.workers.dev/api/property',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify(payload)});
         const raw=await response.text();let answer;try{answer=JSON.parse(raw);}catch{throw new Error(raw.trimStart().startsWith('<?php')?'PHP is not being executed. Open this page through XAMPP Apache, not Live Server or a file:// URL.':'The API returned a non-JSON response. Check that api.php is running through XAMPP.');}
         if(!response.ok||!answer.success)throw new Error(answer.message||'Could not save the property.');
         const propertyId=answer.data?.id;if(!propertyId)throw new Error('The property saved, but the API did not return its ID.');
