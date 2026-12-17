@@ -76,49 +76,201 @@
   </main>
 
   <script>
-    const API='api.php', PAGE_SIZE=9;
-    const form=document.querySelector('#filters'), grid=document.querySelector('#propertyGrid');
-    let page=0, total=0, listings=[];
-    const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    const money=value=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:0}).format(Number(value)||0);
-    const area=value=>value==null?'—':`${new Intl.NumberFormat('en-PH',{maximumFractionDigits:0}).format(value)} sqm`;
-    function renderCard(item){
-      const title=item.property_title||'Untitled property';
-      const label=(item.property_type||'Property').replace(/\b\w/g,char=>char.toUpperCase());
-      const image=item.image_path?`<img src="${escapeHtml(item.image_path)}" alt="${escapeHtml(item.alt_text||title)}" loading="lazy">`:`<div class="no-photo">Property photo coming soon</div>`;
-      const pricePer=item.price_per_sqm==null&&Number(item.land_area)>0?Number(item.selling_price)/Number(item.land_area):item.price_per_sqm;
-      return `<article class="property-card"><div class="property-img">${image}<span class="type-badge">${escapeHtml(label)}</span></div><div class="property-body"><span class="tag">FEATURED LISTING</span><h3>${escapeHtml(title)}</h3><p class="location">⌖ ${escapeHtml(item.location||'')}</p><p class="price">${money(item.selling_price)}${pricePer==null?'':`<span class="price-per">${money(pricePer)} per sqm</span>`}</p><p class="details">Land area: ${area(item.land_area)}<br>Building area: ${area(item.building_floor_area)}${item.description?`<br>${escapeHtml(item.description)}`:''}</p><a class="btn btn-gold detail-link" href="property_detail.php?id=${encodeURIComponent(item.id)}">View Property Details</a></div></article>`;
+const API = 'https://spartan-crest-property-api.berinoyer.workers.dev/api/listings';
+const PAGE_SIZE = 9;
+
+const form = document.querySelector('#filters');
+const grid = document.querySelector('#propertyGrid');
+
+let page = 0;
+let total = 0;
+let listings = [];
+
+const escapeHtml = value =>
+  String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+
+const money = value =>
+  new Intl.NumberFormat('en-PH', {
+    style: 'currency',
+    currency: 'PHP',
+    maximumFractionDigits: 0
+  }).format(Number(value) || 0);
+
+const area = value =>
+  value == null ? '—' :
+  `${new Intl.NumberFormat('en-PH').format(value)} sqm`;
+
+function renderCard(item) {
+  const title = item.property_title || 'Untitled property';
+
+  const label = (item.property_type || 'Property')
+    .replace(/\b\w/g, char => char.toUpperCase());
+
+  const photo = item.images?.find(image => image.is_primary)
+    || item.images?.[0];
+
+  const imagePath = photo?.image_path || item.image_path;
+
+  const image = imagePath
+    ? `<img src="${escapeHtml(imagePath)}"
+         alt="${escapeHtml(photo?.alt_text || item.alt_text || title)}"
+         loading="lazy">`
+    : `<div class="no-photo">Property photo coming soon</div>`;
+
+  const pricePer = item.price_per_sqm == null &&
+    Number(item.land_area) > 0
+      ? Number(item.selling_price) / Number(item.land_area)
+      : item.price_per_sqm;
+
+  return `
+    <article class="property-card">
+      <div class="property-img">
+        ${image}
+        <span class="type-badge">${escapeHtml(label)}</span>
+      </div>
+
+      <div class="property-body">
+        <span class="tag">FEATURED LISTING</span>
+
+        <h3>${escapeHtml(title)}</h3>
+
+        <p class="location">
+          ⌖ ${escapeHtml(item.location || '')}
+        </p>
+
+        <p class="price">
+          ${money(item.selling_price)}
+          ${pricePer == null ? '' :
+            `<span class="price-per">${money(pricePer)} per sqm</span>`}
+        </p>
+
+        <p class="details">
+          Land area: ${area(item.land_area)}<br>
+          Building area: ${area(item.building_floor_area)}
+          ${item.description
+            ? `<br>${escapeHtml(item.description)}`
+            : ''}
+        </p>
+
+        <a class="btn btn-gold detail-link"
+           href="contact.html">
+          Inquire About This Property
+        </a>
+      </div>
+    </article>
+  `;
+}
+
+function render() {
+  document.querySelector('#count').textContent =
+    `${total} ${total === 1 ? 'property' : 'properties'} available`;
+
+  grid.innerHTML = listings.length
+    ? listings.map(renderCard).join('')
+    : '<p class="no-results">No properties match your search.</p>';
+
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  const pager = document.querySelector('#pager');
+  pager.hidden = total <= PAGE_SIZE;
+
+  document.querySelector('#prev').disabled = page === 0;
+  document.querySelector('#next').disabled = page >= pages - 1;
+
+  document.querySelector('#pageLabel').textContent =
+    `Page ${page + 1} of ${pages}`;
+}
+
+async function load() {
+  grid.innerHTML =
+    '<p class="no-results">Loading properties…</p>';
+
+  const params = new URLSearchParams(new FormData(form));
+
+  params.set('limit', PAGE_SIZE);
+  params.set('offset', page * PAGE_SIZE);
+
+  try {
+    const response = await fetch(`${API}?${params}`);
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Unable to retrieve properties.');
     }
-    function render(){
-      document.querySelector('#count').textContent=`${total} ${total===1?'property':'properties'} available`;
-      grid.innerHTML=listings.length?listings.map(renderCard).join():'<p class="no-results">No properties match your search. Try adjusting your filters.</p>';
-      const pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
-      const pager=document.querySelector('#pager');pager.hidden=total<=PAGE_SIZE;
-      document.querySelector('#prev').disabled=page===0;document.querySelector('#next').disabled=page>=pages-1;
-      document.querySelector('#pageLabel').textContent=`Page ${page+1} of ${pages}`;
-    }
-    async function load(){
-      grid.innerHTML='<p class="no-results">Loading properties…</p>';
-      const params=new URLSearchParams(new FormData(form));params.set('action','properties');params.set('limit',PAGE_SIZE);params.set('offset',page*PAGE_SIZE);
-      try{
-        const response=await fetch(`${API}?${params}`);const raw=await response.text();let result;
-        try{result=JSON.parse(raw);}catch{throw new Error(raw.trimStart().startsWith('<?php')?'PHP is being served as text. Open this page through XAMPP at http://localhost/property_browser/properties.html, not through Live Server or a file:// URL.':'The API returned a non-JSON response. Open the page through XAMPP Apache and check the API URL.');}
-        if(!response.ok||!result.success)throw new Error(result.message||'Unable to retrieve properties.');
-        listings=result.data?.items||[];total=Number(result.data?.total||0);render();
-      }catch(error){
-        document.querySelector('#count').textContent='Listings are temporarily unavailable';
-        grid.innerHTML=`<p class="browser-error">${escapeHtml(error.message||'Could not connect to the property database. Check Apache, MySQL, and the SQL setup.')}</p>`;
-        document.querySelector('#pager').hidden=true;
-      }
-    }
-    form.addEventListener('submit',event=>{event.preventDefault();page=0;load();});
-    document.querySelector('#prev').addEventListener('click',()=>{if(page>0){page--;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
-    document.querySelector('#next').addEventListener('click',()=>{if((page+1)*PAGE_SIZE<total){page++;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
-    const menuBtn=document.querySelector('#menuBtn'),sidebar=document.querySelector('#sidebar');
-    menuBtn.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
-    sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{sidebar.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
-    document.querySelector('#year').textContent=new Date().getFullYear();
+
+    listings = result.data?.items || [];
+    total = Number(result.data?.total || 0);
+
+    render();
+
+  } catch (error) {
+    document.querySelector('#count').textContent =
+      'Listings are temporarily unavailable';
+
+    grid.innerHTML = `
+      <p class="browser-error">
+        ${escapeHtml(error.message || 'Could not connect to the property database.')}
+      </p>
+    `;
+
+    document.querySelector('#pager').hidden = true;
+  }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  page = 0;
+  load();
+});
+
+document.querySelector('#prev').addEventListener('click', () => {
+  if (page > 0) {
+    page--;
     load();
-  </script>
+    window.scrollTo({
+      top: document.querySelector('#available-properties').offsetTop,
+      behavior: 'smooth'
+    });
+  }
+});
+
+document.querySelector('#next').addEventListener('click', () => {
+  if ((page + 1) * PAGE_SIZE < total) {
+    page++;
+    load();
+    window.scrollTo({
+      top: document.querySelector('#available-properties').offsetTop,
+      behavior: 'smooth'
+    });
+  }
+});
+
+const menuBtn = document.querySelector('#menuBtn');
+const sidebar = document.querySelector('#sidebar');
+
+menuBtn.addEventListener('click', () => {
+  const open = sidebar.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+
+sidebar.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.querySelector('#year').textContent =
+  new Date().getFullYear();
+
+load();
+</script>
 </body>
 </html>
