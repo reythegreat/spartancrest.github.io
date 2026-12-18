@@ -89,90 +89,88 @@
 
 <main>
 
-<section class="hero upload-hero">
-&#x20; <div class="hero-content">
-&#x20;   <p class="eyebrow">SPARTAN CREST REALTY AND APPRAISAL </p>
-&#x20;   <h2>Showcase Your<br><em>Property in Focus.</em></h2>
-&#x20;   <p class="hero-text">Add clear, high-quality photos to help buyers picture their next opportunity.</p>
-&#x20; </div>
-</section>
+  <section class="hero upload-hero">
+    <div class="hero-content">
+      <p class="eyebrow">SPARTAN CREST REALTY AND APPRAISAL</p>
+      <h2>Showcase Your<br><em>Property in Focus.</em></h2>
+      <p class="hero-text">Add clear, high-quality photos to help buyers picture their next opportunity.</p>
+    </div>
+  </section>
 
-<section class="section upload-section">
+  <section class="section upload-section">
 
-&#x20; <div class="section-heading">
-&#x20;   <p class="eyebrow">LISTING MANAGEMENT</p>
-&#x20;   <h2>Upload <span>Property Photos </span></h2>
-&#x20; </div>
-
-&#x20; <div class="upload-panel">
-
-
-<div class="upload-field">
-  <label for="token">Photo Upload Token</label>
-  <input id="token" type="password" autocomplete="off" placeholder="Enter your PHOTO_TOKEN" required>
-  <div class="upload-hint">
-    Enter the PHOTO_TOKEN configured in your Cloudflare Worker.
-    Your token is not saved on this page.
-  </div>
-</div>
-
-<form id="upload-form" enctype="multipart/form-data">
-
-  <div class="upload-grid">
-
-    <div class="upload-field">
-      <label for="property-id">Property ID</label>
-      <input id="property-id" name="property_id" type="number" min="1" step="1" required placeholder="Example: 12">
+    <div class="section-heading">
+      <p class="eyebrow">LISTING MANAGEMENT</p>
+      <h2>Upload <span>Property Photos</span></h2>
     </div>
 
-    <div class="upload-field">
-      <label for="alt-text">Photo description</label>
-      <input id="alt-text" name="alt_text" type="text" maxlength="200" placeholder="Front exterior, living room…">
+    <div class="upload-panel">
+
+      <div class="upload-field">
+        <label for="token">Photo Upload Token</label>
+        <input id="token" type="password" autocomplete="off" placeholder="Enter your PHOTO_TOKEN" required>
+        <div class="upload-hint">
+          Enter the PHOTO_TOKEN configured in your Cloudflare Worker.
+          Your token is not saved on this page.
+        </div>
+      </div>
+
+      <form id="upload-form" enctype="multipart/form-data">
+
+        <div class="upload-grid">
+
+          <div class="upload-field">
+            <label for="property-id">Property ID</label>
+            <input id="property-id" name="property_id" type="number" min="1" step="1" required placeholder="Example: 12">
+          </div>
+
+          <div class="upload-field">
+            <label for="alt-text">Photo description</label>
+            <input id="alt-text" name="alt_text" type="text" maxlength="200" placeholder="Front exterior, living room…">
+          </div>
+
+        </div>
+
+        <div class="upload-field">
+          <label for="image">Choose an image</label>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <div class="upload-hint">
+            JPG, PNG, or WebP. Maximum file size: 5 MB.
+            Upload one photo at a time.
+          </div>
+          <img class="upload-preview" id="preview" alt="Selected image preview">
+        </div>
+
+        <label class="primary-check">
+          <input name="is_primary" type="checkbox" value="true">
+          Set this as the main property photo
+        </label>
+
+        <button class="btn btn-gold upload-submit" id="submit" type="submit">
+          Upload Photo
+        </button>
+
+      </form>
+
+      <div class="upload-result" id="result" role="status"></div>
+
+      <p class="upload-note">
+        Uploads require a valid property ID and your Cloudflare PHOTO_TOKEN.
+        Photos are stored in your GitHub repository under
+        <code>properties/images</code>. Image information is saved in your
+        Cloudflare D1 database.
+      </p>
+
     </div>
+  </section>
 
-  </div>
-
-  <div class="upload-field">
-    <label for="image">Choose an image</label>
-    <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
-    <div class="upload-hint">
-      JPG, PNG, or WebP. Maximum file size: 5 MB.
-      Upload one photo at a time.
+  <footer>
+    <div>
+      <strong>SPARTAN CREST Realty and Appraisal</strong><br>
+      <small>we help build empires, one property at a time</small>
     </div>
-    <img class="upload-preview" id="preview" alt="Selected image preview">
-  </div>
-
-  <label class="primary-check">
-    <input name="is_primary" type="checkbox" value="true">
-    Set this as the main property photo
-  </label>
-
-  <button class="btn btn-gold upload-submit" id="submit" type="submit">
-    Upload Photo
-  </button>
-
-</form>
-
-<div class="upload-result" id="result" role="status"></div>
-
-<p class="upload-note">
-  Uploads require a valid property ID and your Cloudflare PHOTO_TOKEN.
-  Photos are stored in your GitHub repository under
-  <code>properties/images</code>. Image information is saved in your
-  Cloudflare D1 database.
-</p>
-
-
-&#x20; </div>
-</section>
-
-<footer>
-&#x20; <div>
-&#x20;   <strong>SPARTAN CREST Realty and Appraisal</strong><br>
-&#x20;   <small>we help build empires, one property at a time</small>
-&#x20; </div>
-&#x20; <small>© <span id="year"></span> SPARTAN CREST Realty and Appraisal. All rights reserved.</small>
-</footer>
+    <small>© <span id="year"></span> SPARTAN CREST Realty and Appraisal. All rights reserved.</small>
+  </footer>
 
 </main>
 
