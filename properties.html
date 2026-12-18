@@ -137,9 +137,13 @@ function renderCard(item) {
       </div>
 
       <div class="property-body">
-        <span class="tag">FEATURED LISTING</span>
+  <span class="tag">FEATURED LISTING</span>
 
-        <h3>${escapeHtml(title)}</h3>
+  <span class="property-id">
+    PROPERTY ID: #${escapeHtml(item.id)}
+  </span>
+
+  <h3>${escapeHtml(title)}</h3>
 
         <p class="location">
           ⌖ ${escapeHtml(item.location || '')}
