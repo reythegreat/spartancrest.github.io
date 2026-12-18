@@ -53,6 +53,71 @@ async function authenticate(request, env) {
     env.ADMIN_TOKEN &&
     token === `Bearer ${env.ADMIN_TOKEN}`
   );
+
+  function bytesToBase64(bytes) {
+  let binary = "";
+  const chunkSize = 0x8000;
+
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(
+      ...bytes.subarray(i, i + chunkSize)
+    );
+  }
+
+  return btoa(binary);
+}
+
+async function uploadToGitHub(env, file, propertyId) {
+  if (!env.GITHUB_TOKEN) {
+    throw new Error("GITHUB_TOKEN is not configured.");
+  }
+
+  const extensions = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  };
+
+  const extension = extensions[file.type];
+
+  if (!extension) {
+    throw new Error("Unsupported image format.");
+  }
+
+  const filename =
+    `property-${propertyId}-${crypto.randomUUID()}.${extension}`;
+
+  const filePath = `properties/images/${filename}`;
+
+  const bytes = new Uint8Array(await file.arrayBuffer());
+
+  const githubResponse = await fetch(
+    `https://api.github.com/repos/reythegreat/spartancrest.github.io/contents/${filePath}`,
+    {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      body: JSON.stringify({
+        message: `Upload property ${propertyId} photo`,
+        content: bytesToBase64(bytes),
+        branch: "main"
+      })
+    }
+  );
+
+  if (!githubResponse.ok) {
+    const errorText = await githubResponse.text();
+    console.error("GitHub upload failed:", errorText);
+    throw new Error("GitHub image upload failed.");
+  }
+
+  return `https://raw.githubusercontent.com/reythegreat/spartancrest.github.io/main/${filePath}`;
+}
+  
 }
 
 function validateProperty(data) {
@@ -118,7 +183,134 @@ export default {
           message: "SPARTAN CREST Property API is running."
         });
       }
+      
+      // UPLOAD PROPERTY PHOTO
+if (method === "POST" && path === "/api/upload-photo") {
 
+  const token = request.headers.get("Authorization") || "";
+
+  if (!env.PHOTO_TOKEN ||
+      token !== `Bearer ${env.PHOTO_TOKEN}`) {
+    return response(request, {
+      success: false,
+      message: "Unauthorized."
+    }, 401);
+  }
+
+  if (!env.GITHUB_TOKEN) {
+    return response(request, {
+      success: false,
+      message: "GitHub upload is not configured."
+    }, 500);
+  }
+
+  const formData = await request.formData();
+
+  const propertyId = Number(formData.get("property_id"));
+  const altText = String(formData.get("alt_text") || "");
+  const isPrimary = formData.get("is_primary") === "true";
+  const file = formData.get("image");
+
+  if (!Number.isInteger(propertyId) || propertyId <= 0) {
+    return response(request, {
+      success: false,
+      message: "A valid property ID is required."
+    }, 400);
+  }
+
+  if (!file || typeof file.arrayBuffer !== "function") {
+    return response(request, {
+      success: false,
+      message: "Please select an image."
+    }, 400);
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    return response(request, {
+      success: false,
+      message: "Only JPEG, PNG, and WebP images are allowed."
+    }, 400);
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    return response(request, {
+      success: false,
+      message: "Image must not exceed 5 MB."
+    }, 400);
+  }
+
+  if (file.size === 0) {
+    return response(request, {
+      success: false,
+      message: "The selected image is empty."
+    }, 400);
+  }
+
+  const property = await env.DB.prepare(
+    "SELECT id FROM properties WHERE id = ?"
+  ).bind(propertyId).first();
+
+  if (!property) {
+    return response(request, {
+      success: false,
+      message: "Property not found."
+    }, 404);
+  }
+
+  // Upload image to GitHub
+  const imageUrl = await uploadToGitHub(
+    env,
+    file,
+    propertyId
+  );
+
+  // Determine image sorting order
+  const orderResult = await env.DB.prepare(
+    `SELECT COALESCE(MAX(sort_order), -1) + 1 AS next_order
+     FROM property_images
+     WHERE property_id = ?`
+  ).bind(propertyId).first();
+
+  const sortOrder = orderResult.next_order;
+
+  // Remove primary status from previous images if needed
+  if (isPrimary) {
+    await env.DB.prepare(
+      "UPDATE property_images SET is_primary = 0 WHERE property_id = ?"
+    ).bind(propertyId).run();
+  }
+
+  // Save image information in D1
+  const result = await env.DB.prepare(
+    `INSERT INTO property_images
+     (property_id, image_path, alt_text, is_primary, sort_order)
+     VALUES (?, ?, ?, ?, ?)`
+  ).bind(
+    propertyId,
+    imageUrl,
+    altText,
+    isPrimary ? 1 : 0,
+    sortOrder
+  ).run();
+
+  return response(request, {
+    success: true,
+    message: "Property photo uploaded successfully.",
+    data: {
+      id: result.meta.last_row_id,
+      property_id: propertyId,
+      image_path: imageUrl,
+      alt_text: altText,
+      is_primary: isPrimary ? 1 : 0
+    }
+  }, 201);
+}
       // GET property listings
       if (method === "GET" &&
           ["/api/listings", "/api/properties"].includes(path)) {
