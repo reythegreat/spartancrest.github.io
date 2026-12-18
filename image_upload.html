@@ -133,10 +133,10 @@
 
         <div class="upload-field">
           <label for="image">Choose an image</label>
-          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
           <div class="upload-hint">
-            JPG, PNG, or WebP. Maximum file size: 5 MB.
-            Upload one photo at a time.
+            JPG, PNG, or WebP. Maximum file size: 5 MB per photo.
+You can select multiple photos for one property.
           </div>
           <img class="upload-preview" id="preview" alt="Selected image preview">
         </div>
@@ -183,29 +183,44 @@
   const tokenInput = document.querySelector("#token");  
   document.querySelector("#year").textContent = new Date().getFullYear();  
   
-  // Image preview
+  // Multiple image preview
 imageInput.addEventListener("change", () => {
-  const file = imageInput.files[0];
 
-  if (!file) {
+  const files = Array.from(imageInput.files);
+
+  if (!files.length) {
     preview.removeAttribute("src");
     preview.classList.remove("show");
     return;
   }
 
-  preview.src = URL.createObjectURL(file);
+  preview.src = URL.createObjectURL(files[0]);
   preview.classList.add("show");
+
+  result.className = "upload-result";
+  result.textContent = `${files.length} photo(s) selected.`;
 });
 
-// Upload property photo
+
+// Upload multiple property photos
 form.addEventListener("submit", async event => {
+
   event.preventDefault();
 
   result.className = "upload-result";
   result.textContent = "";
 
   const token = tokenInput.value.trim();
-  const file = imageInput.files[0];
+  const files = Array.from(imageInput.files);
+
+  const propertyId =
+    document.querySelector("#property-id").value;
+
+  const altText =
+    document.querySelector("#alt-text").value.trim();
+
+  const setPrimary =
+    form.querySelector('[name="is_primary"]').checked;
 
   if (!token) {
     result.classList.add("bad");
@@ -213,63 +228,130 @@ form.addEventListener("submit", async event => {
     return;
   }
 
-  if (!file) {
+  if (!propertyId || !Number.isInteger(Number(propertyId)) ||
+      Number(propertyId) <= 0) {
     result.classList.add("bad");
-    result.textContent = "Please select an image.";
+    result.textContent = "Enter a valid Property ID.";
     return;
   }
 
-  if (file.size > 5 * 1024 * 1024) {
+  if (!files.length) {
     result.classList.add("bad");
-    result.textContent = "Image must not exceed 5 MB.";
+    result.textContent = "Please select at least one photo.";
     return;
   }
 
-  const data = new FormData(form);
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  for (const file of files) {
+
+    if (!allowedTypes.includes(file.type)) {
+      result.classList.add("bad");
+      result.textContent =
+        `${file.name}: Only JPG, PNG, and WebP are allowed.`;
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      result.classList.add("bad");
+      result.textContent =
+        `${file.name}: Image must not exceed 5 MB.`;
+      return;
+    }
+
+    if (file.size === 0) {
+      result.classList.add("bad");
+      result.textContent =
+        `${file.name}: The selected image is empty.`;
+      return;
+    }
+  }
 
   button.disabled = true;
-  button.textContent = "Uploading...";
+
+  let uploaded = 0;
+  const uploadedLinks = [];
 
   try {
-    const response = await fetch(
-      `${API_URL}/api/upload-photo`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`
-        },
-        body: data
+
+    for (let i = 0; i < files.length; i++) {
+
+      const file = files[i];
+
+      button.textContent =
+        `Uploading ${i + 1} of ${files.length}...`;
+
+      const data = new FormData();
+
+      data.append("property_id", propertyId);
+      data.append("alt_text", altText);
+      data.append("image", file);
+
+      if (setPrimary && i === 0) {
+        data.append("is_primary", "true");
       }
-    );
 
-    const responseText = await response.text();
-    let payload;
-
-    try {
-      payload = JSON.parse(responseText);
-    } catch {
-      throw new Error(
-        "The server returned an invalid response. Check the Worker URL and deployment."
+      const response = await fetch(
+        `${API_URL}/api/upload-photo`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`
+          },
+          body: data
+        }
       );
-    }
 
-    if (!response.ok || !payload.success) {
-      throw new Error(payload.message || "Photo upload failed.");
-    }
+      const responseText = await response.text();
+
+      let payload;
+
+      try {
+        payload = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          `Invalid server response while uploading ${file.name}.`
+        );
+      }
+
+      if (!response.ok || !payload.success) {
+        throw new Error(
+          payload.message || `Failed to upload ${file.name}.`
+        );
+      }
+
+      uploaded++;
+
+      uploadedLinks.push({
+        name: file.name,
+        url: payload.data.image_path
+      });
+    
+      }
 
     result.classList.add("ok");
 
-    const message = document.createTextNode(
-      `${payload.message} `
-    );
+    result.textContent =
+      `Successfully uploaded ${uploaded} of ${files.length} photos. `;
 
-    const link = document.createElement("a");
-    link.href = payload.data.image_path;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "View uploaded image";
+    uploadedLinks.forEach(item => {
 
-    result.append(message, link);
+      const link = document.createElement("a");
+
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = item.name;
+
+      const line = document.createElement("div");
+      line.appendChild(link);
+
+      result.appendChild(line);
+    });
 
     form.reset();
 
@@ -279,13 +361,20 @@ form.addEventListener("submit", async event => {
     tokenInput.value = token;
 
   } catch (error) {
+
     result.classList.add("bad");
-    result.textContent = error.message || "Could not upload the image.";
+
+    result.textContent =
+      `${uploaded} of ${files.length} photos uploaded. ` +
+      (error.message || "Upload failed.");
 
   } finally {
+
     button.disabled = false;
-    button.textContent = "Upload Photo";
+    button.textContent = "Upload Photos";
+
   }
+
 });
 
 // Mobile navigation
