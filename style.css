@@ -330,3 +330,148 @@ footer small{line-height:1.7}
   .hero{min-height:620px}.property-grid{grid-template-columns:1fr}.property-tools{flex-direction:column}.section-heading h2{font-size:43px}
   footer{flex-direction:column}
 }
+/* =================================
+   SPARTAN CREST PHOTO UPLOAD DESIGN
+================================= */
+
+.upload-section {
+  padding: 65px 7%;
+  background: #f3eadb;
+}
+
+.upload-section .section-heading {
+  max-width: 950px;
+  margin: 0 auto 35px;
+}
+
+.upload-panel {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 40px;
+  background: #fffaf2;
+  border: 1px solid rgba(91, 29, 43, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+}
+
+.upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.upload-field label {
+  font-weight: 600;
+  color: #241b19;
+  font-size: 14px;
+}
+
+.upload-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #d8cbbb;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #241b19;
+  font: inherit;
+}
+
+.upload-field input:focus {
+  outline: none;
+  border-color: #c99b2e;
+  box-shadow: 0 0 0 3px rgba(201, 155, 46, 0.15);
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.upload-hint {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #766b60;
+}
+
+.upload-preview {
+  display: none;
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+.upload-preview.show {
+  display: block;
+}
+
+.primary-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 25px;
+  font-size: 14px;
+  color: #352722;
+}
+
+.primary-check input {
+  accent-color: #b58a25;
+}
+
+.upload-submit {
+  min-width: 180px;
+  padding: 15px 25px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+.upload-submit:hover {
+  filter: brightness(1.08);
+}
+
+.upload-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.upload-result {
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.upload-result.ok {
+  color: #287442;
+}
+
+.upload-result.bad {
+  color: #a12c2c;
+}
+
+.upload-note {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e3d8c9;
+  color: #766b60;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .upload-section {
+    padding: 40px 20px;
+  }
+
+  .upload-panel {
+    padding: 24px 18px;
+  }
+
+  .upload-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
