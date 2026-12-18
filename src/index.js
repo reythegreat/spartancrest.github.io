@@ -49,12 +49,14 @@ function validNumber(value) {
 
 async function authenticate(request, env) {
   const token = request.headers.get("Authorization") || "";
+
   return Boolean(
     env.ADMIN_TOKEN &&
     token === `Bearer ${env.ADMIN_TOKEN}`
   );
+}
 
-  function bytesToBase64(bytes) {
+function bytesToBase64(bytes) {
   let binary = "";
   const chunkSize = 0x8000;
 
@@ -117,9 +119,6 @@ async function uploadToGitHub(env, file, propertyId) {
 
   return `https://raw.githubusercontent.com/reythegreat/spartancrest.github.io/main/${filePath}`;
 }
-  
-}
-
 function validateProperty(data) {
   if (!PROPERTY_TYPES.includes(data.property_type)) {
     return "Invalid property type.";
