@@ -1,45 +1,45 @@
-\<!doctype html>
+<!doctype html>
 
-\<html lang="en">
-\<head>
-&#x20; \<meta charset="UTF-8">
-&#x20; \<meta name="viewport" content="width=device-width, initial-scale=1.0">
-&#x20; \<meta name="theme-color" content="#11100f">
-&#x20; \<title>Upload Property Photos | SPARTAN CREST Realty and Appraisal\</title>
-&#x20; \<meta name="description" content="Upload and manage photos for SPARTAN CREST Realty and Appraisal property listings.">
-&#x20; \<link rel="stylesheet" href="style.css">
+<html lang="en">
+<head>
+&#x20; <meta charset="UTF-8">
+&#x20; <meta name="viewport" content="width=device-width, initial-scale=1.0">
+&#x20; <meta name="theme-color" content="#11100f">
+&#x20; <title>Upload Property Photos | SPARTAN CREST Realty and Appraisal </title>
+&#x20; <meta name="description" content="Upload and manage photos for SPARTAN CREST Realty and Appraisal property listings.">
+&#x20; <link rel="stylesheet" href="style.css">
 
-&#x20; \<style>
-&#x20;   .nav-link.active{color\:var(--gold);background:#211b19;border-left-color\:var(--gold)}
+&#x20; <style>
+&#x20;   .nav-link.active{color:var(--gold);background:#211b19;border-left-color:var(--gold)}
 &#x20;   main{min-height:100vh}
 &#x20;   .upload-hero{min-height:245px}
 &#x20;   .upload-hero .hero-content{padding:54px 70px}
-&#x20;   .upload-hero h2{font-size\:clamp(38px,4.5vw,58px);margin-bottom:12px}
+&#x20;   .upload-hero h2{font-size:clamp(38px,4.5vw,58px);margin-bottom:12px}
 &#x20;   .upload-hero .hero-text{font-size:16px}
-&#x20;   .upload-section{min-height:55vh;background\:var(--beige)}
+&#x20;   .upload-section{min-height:55vh;background:var(--beige)}
 &#x20;   .upload-section .section-heading{margin-bottom:25px}
-&#x20;   .upload-section .section-heading h2{font-size\:clamp(36px,4vw,50px)}
-&#x20;   .upload-panel{max-width:850px;background\:var(--white);border:1px solid var(--line);border-top:4px solid var(--maroon);box-shadow:0 12px 35px rgba(40,25,15,.07);padding:30px}
-&#x20;   .upload-grid{display\:grid;grid-template-columns:1fr 1fr;gap:18px}
+&#x20;   .upload-section .section-heading h2{font-size:clamp(36px,4vw,50px)}
+&#x20;   .upload-panel{max-width:850px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--maroon);box-shadow:0 12px 35px rgba(40,25,15,.07);padding:30px}
+&#x20;   .upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 &#x20;   .upload-field{margin-bottom:19px}
-&#x20;   .upload-field label{display\:block;margin:0 0 8px;font-size:13px;font-weight:700;color\:var(--black)}
+&#x20;   .upload-field label{display:block;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--black)}
 &#x20;   .upload-field input[type=text],
 &#x20;   .upload-field input[type=number],
-&#x20;   .upload-field input[type=password]{width:100%;height:48px;border:1px solid var(--line);background:#fff;padding:0 13px;font\:inherit;color\:var(--black)}
-&#x20;   .upload-field input\:focus{outline:2px solid #d6a72c66;border-color\:var(--deep-gold)}
-&#x20;   .upload-field input[type=file]{width:100%;padding:14px;border:1px dashed #b9aa94;background:#fffdf8;font\:inherit}
-&#x20;   .upload-hint{color\:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}
-&#x20;   .primary-check{display\:flex;align-items\:center;gap:10px;margin:0 0 22px;font-size:14px}
-&#x20;   .primary-check input{width:17px;height:17px;accent-color\:var(--maroon)}
+&#x20;   .upload-field input[type=password]{width:100%;height:48px;border:1px solid var(--line);background:#fff;padding:0 13px;font:inherit;color:var(--black)}
+&#x20;   .upload-field input:focus{outline:2px solid #d6a72c66;border-color:var(--deep-gold)}
+&#x20;   .upload-field input[type=file]{width:100%;padding:14px;border:1px dashed #b9aa94;background:#fffdf8;font:inherit}
+&#x20;   .upload-hint{color:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}
+&#x20;   .primary-check{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:14px}
+&#x20;   .primary-check input{width:17px;height:17px;accent-color:var(--maroon)}
 &#x20;   .upload-submit{width:100%;font:700 15px "DM Sans",sans-serif}
-&#x20;   .upload-submit\:disabled{opacity:.6;cursor\:wait}
-&#x20;   .upload-note{border-top:1px solid var(--line);padding-top:16px;margin:19px 0 0;color\:var(--muted);font-size:12px;line-height:1.7}
-&#x20;   .upload-preview{display\:none;max-width:100%;max-height:310px;object-fit\:contain;margin-top:14px;background:#eee5d8}
-&#x20;   .upload-preview\.show{display\:block}
-&#x20;   .upload-result{display\:none;margin-top:19px;padding:15px 17px;line-height:1.55;font-size:14px}
-&#x20;   .upload-result.ok{display\:block;background:#edf4e8;color:#315b45;border-left:4px solid #315b45}
-&#x20;   .upload-result.bad{display\:block;background:#f9e9e6;color:#641a27;border-left:4px solid #641a27}
-&#x20;   .upload-result a{color\:inherit;font-weight:700}
+&#x20;   .upload-submit:disabled{opacity:.6;cursor:wait}
+&#x20;   .upload-note{border-top:1px solid var(--line);padding-top:16px;margin:19px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+&#x20;   .upload-preview{display:none;max-width:100%;max-height:310px;object-fit:contain;margin-top:14px;background:#eee5d8}
+&#x20;   .upload-preview.show{display:block}
+&#x20;   .upload-result{display:none;margin-top:19px;padding:15px 17px;line-height:1.55;font-size:14px}
+&#x20;   .upload-result.ok{display:block;background:#edf4e8;color:#315b45;border-left:4px solid #315b45}
+&#x20;   .upload-result.bad{display:block;background:#f9e9e6;color:#641a27;border-left:4px solid #641a27}
+&#x20;   .upload-result a{color:inherit;font-weight:700}
 
 &#x20;   @media(max-width:900px){
 &#x20;     .upload-hero .hero-content{padding:70px 28px}
@@ -54,59 +54,59 @@
 &#x20;     .upload-panel{padding:21px}
 &#x20;     .upload-grid{grid-template-columns:1fr;gap:0}
 &#x20;   }
-&#x20; \</style>
+&#x20; </style>
 
-\</head>
+</head>
 
-\<body>
+<body>
 
-\<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰\</button>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 
-\<aside class="sidebar" id="sidebar">
-&#x20; \<div class="brand">
-&#x20;   \<div class="brand-mark">
-&#x20;     \<img src="Brand%20Icon.png" alt="SPARTAN CREST Realty and Appraisal logo" width="45" height="45">
-&#x20;   \</div>
-&#x20;   \<div>
-&#x20;     \<h1>SPARTAN CREST\</h1>
-&#x20;     \<span>Realty and Appraisal\</span>
-&#x20;   \</div>
-&#x20; \</div>
+<aside class="sidebar" id="sidebar">
+&#x20; <div class="brand">
+&#x20;   <div class="brand-mark">
+&#x20;     <img src="Brand%20Icon.png" alt="SPARTAN CREST Realty and Appraisal logo" width="45" height="45">
+&#x20;   </div>
+&#x20;   <div>
+&#x20;     <h1>SPARTAN CREST</h1>
+&#x20;     <span>Realty and Appraisal</span>
+&#x20;   </div>
+&#x20; </div>
 
-&#x20; \<nav aria-label="Main navigation">
-&#x20;   \<a href="index.html" class="nav-link">⌂ \<span>Home\</span>\</a>
-&#x20;   \<a href="about_us.html" class="nav-link">◈ \<span>About Us\</span>\</a>
-&#x20;   \<a href="services.html" class="nav-link">◆ \<span>Services\</span>\</a>
-&#x20;   \<a href="properties.html" class="nav-link">▦ \<span>Properties\</span>\</a>
-&#x20;   \<a href="contact.html" class="nav-link">✉ \<span>Contact\</span>\</a>
-&#x20;   \<a href="image_upload.html" class="nav-link active" aria-current="page">↥ \<span>Upload Photos\</span>\</a>
-&#x20; \</nav>
+&#x20; <nav aria-label="Main navigation">
+&#x20;   <a href="index.html" class="nav-link">⌂ <span>Home </span> </a>
+&#x20;   <a href="about_us.html" class="nav-link">◈ <span>About Us </span> </a>
+&#x20;   <a href="services.html" class="nav-link">◆ <span>Services </span> </a>
+&#x20;   <a href="properties.html" class="nav-link">▦ <span>Properties </span> </a>
+&#x20;   <a href="contact.html" class="nav-link">✉ <span>Contact </span> </a>
+&#x20;   <a href="image_upload.html" class="nav-link active" aria-current="page">↥ <span>Upload Photos </span> </a>
+&#x20; </nav>
 
-&#x20; \<div class="sidebar-footer">
-&#x20;   \<p>“we help build empires,\<br>one property at a time”\</p>
-&#x20; \</div>
-\</aside>
+&#x20; <div class="sidebar-footer">
+&#x20;   <p>“we help build empires,<br>one property at a time”</p>
+&#x20; </div>
+</aside>
 
-\<main>
+<main>
 
-\<section class="hero upload-hero">
-&#x20; \<div class="hero-content">
-&#x20;   \<p class="eyebrow">SPARTAN CREST REALTY AND APPRAISAL\</p>
-&#x20;   \<h2>Showcase Your\<br>\<em>Property in Focus.\</em>\</h2>
-&#x20;   \<p class="hero-text">Add clear, high-quality photos to help buyers picture their next opportunity.\</p>
-&#x20; \</div>
-\</section>
+<section class="hero upload-hero">
+&#x20; <div class="hero-content">
+&#x20;   <p class="eyebrow">SPARTAN CREST REALTY AND APPRAISAL </p>
+&#x20;   <h2>Showcase Your<br><em>Property in Focus.</em></h2>
+&#x20;   <p class="hero-text">Add clear, high-quality photos to help buyers picture their next opportunity.</p>
+&#x20; </div>
+</section>
 
-\<section class="section upload-section">
+<section class="section upload-section">
 
-&#x20; \<div class="section-heading">
-&#x20;   \<p class="eyebrow">LISTING MANAGEMENT\</p>
-&#x20;   \<h2>Upload \<span>Property Photos\</span>\</h2>
-&#x20; \</div>
+&#x20; <div class="section-heading">
+&#x20;   <p class="eyebrow">LISTING MANAGEMENT</p>
+&#x20;   <h2>Upload <span>Property Photos </span></h2>
+&#x20; </div>
 
-&#x20; \<div class="upload-panel">
+&#x20; <div class="upload-panel">
 
-```
+
 <div class="upload-field">
   <label for="token">Photo Upload Token</label>
   <input id="token" type="password" autocomplete="off" placeholder="Enter your PHOTO_TOKEN" required>
@@ -161,24 +161,152 @@
   <code>properties/images</code>. Image information is saved in your
   Cloudflare D1 database.
 </p>
-```
 
-&#x20; \</div>
-\</section>
 
-\<footer>
-&#x20; \<div>
-&#x20;   \<strong>SPARTAN CREST Realty and Appraisal\</strong>\<br>
-&#x20;   \<small>we help build empires, one property at a time\</small>
-&#x20; \</div>
-&#x20; \<small>© \<span id="year">\</span> SPARTAN CREST Realty and Appraisal. All rights reserved.\</small>
-\</footer>
+&#x20; </div>
+</section>
 
-\</main>
+<footer>
+&#x20; <div>
+&#x20;   <strong>SPARTAN CREST Realty and Appraisal</strong><br>
+&#x20;   <small>we help build empires, one property at a time</small>
+&#x20; </div>
+&#x20; <small>© <span id="year"></span> SPARTAN CREST Realty and Appraisal. All rights reserved.</small>
+</footer>
 
-\<script>  const API_URL = "[https://spartan-crest-property-api.berinoyer.workers.dev](https://spartan-crest-property-api.berinoyer.workers.dev)";  const form = document.querySelector("#upload-form"); const imageInput = document.querySelector("#image"); const preview = document.querySelector("#preview"); const result = document.querySelector("#result"); const button = document.querySelector("#submit"); const tokenInput = document.querySelector("#token");  document.querySelector("#year").textContent = new Date().getFullYear();  // Image preview imageInput.addEventListener("change", () => {    const file = imageInput.files[0];    if (!file) {     preview\.removeAttribute("src");     preview\.classList.remove("show");     return;   }    preview\.src = URL.createObjectURL(file);   preview\.classList.add("show");  });  // Upload property photo form.addEventListener("submit", async event => {    event.preventDefault();    result.className = "upload-result";   result.textContent = "";    const token = tokenInput.value.trim();   const file = imageInput.files[0];    if (!token) {     result.classList.add("bad");     result.textContent = "Enter your PHOTO_TOKEN first.";     return;   }    if (!file) {     result.classList.add("bad");     result.textContent = "Please select an image.";     return;   }    if (file.size > 5 \* 1024 \* 1024) {     result.classList.add("bad");     result.textContent = "Image must not exceed 5 MB.";     return;   }    const data = new FormData(form);    button.disabled = true;   button.textContent = "Uploading...";    try {      const response = await fetch(       \`${API_URL}/api/upload-photo\`,       {         method: "POST",         headers: {           Authorization: \`Bearer ${token}\`         },         body: data       }     );      const responseText = await response.text();      let payload;      try {       payload = JSON.parse(responseText);     } catch {       throw new Error(         "The server returned an invalid response. Check the Worker URL and deployment."       );     }      if (!response.ok || !payload.success) {       throw new Error(payload.message || "Photo upload failed.");     }      result.classList.add("ok");      const message = document.createTextNode(       \`${payload.message} \`     );      const link = document.createElement("a");      link.href = payload.data.image_path;     link.target = "\_blank";     link.rel = "noopener";     link.textContent = "View uploaded image";      result.append(message, link);      form.reset();      preview\.removeAttribute("src");     preview\.classList.remove("show");      tokenInput.value = token;    } catch (error) {      result.classList.add("bad");     result.textContent = error.message || "Could not upload the image.";    } finally {      button.disabled = false;     button.textContent = "Upload Photo";    }  });  // Mobile navigation const menuBtn = document.querySelector("#menuBtn"); const sidebar = document.querySelector("#sidebar");  menuBtn.addEventListener("click", () => {    const open = sidebar.classList.toggle("open");    menuBtn.setAttribute("aria-expanded", String(open));  });  sidebar.querySelectorAll("a").forEach(link => {    link.addEventListener("click", () => {      sidebar.classList.remove("open");     menuBtn.setAttribute("aria-expanded", "false");    });  });  \</script>
+</main>
 
-\</body> \</html>
+<script>  const API_URL = "[https://spartan-crest-property-api.berinoyer.workers.dev](https://spartan-crest-property-api.berinoyer.workers.dev)";  
+  const form = document.querySelector("#upload-form"); 
+  const imageInput = document.querySelector("#image"); 
+  const preview = document.querySelector("#preview"); 
+  const result = document.querySelector("#result"); 
+  const button = document.querySelector("#submit"); 
+  const tokenInput = document.querySelector("#token");  
+  document.querySelector("#year").textContent = new Date().getFullYear();  
+  
+  // Image preview
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+
+  if (!file) {
+    preview.removeAttribute("src");
+    preview.classList.remove("show");
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.classList.add("show");
+});
+
+// Upload property photo
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  result.className = "upload-result";
+  result.textContent = "";
+
+  const token = tokenInput.value.trim();
+  const file = imageInput.files[0];
+
+  if (!token) {
+    result.classList.add("bad");
+    result.textContent = "Enter your PHOTO_TOKEN first.";
+    return;
+  }
+
+  if (!file) {
+    result.classList.add("bad");
+    result.textContent = "Please select an image.";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    result.classList.add("bad");
+    result.textContent = "Image must not exceed 5 MB.";
+    return;
+  }
+
+  const data = new FormData(form);
+
+  button.disabled = true;
+  button.textContent = "Uploading...";
+
+  try {
+    const response = await fetch(
+      `${API_URL}/api/upload-photo`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        body: data
+      }
+    );
+
+    const responseText = await response.text();
+    let payload;
+
+    try {
+      payload = JSON.parse(responseText);
+    } catch {
+      throw new Error(
+        "The server returned an invalid response. Check the Worker URL and deployment."
+      );
+    }
+
+    if (!response.ok || !payload.success) {
+      throw new Error(payload.message || "Photo upload failed.");
+    }
+
+    result.classList.add("ok");
+
+    const message = document.createTextNode(
+      `${payload.message} `
+    );
+
+    const link = document.createElement("a");
+    link.href = payload.data.image_path;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "View uploaded image";
+
+    result.append(message, link);
+
+    form.reset();
+
+    preview.removeAttribute("src");
+    preview.classList.remove("show");
+
+    tokenInput.value = token;
+
+  } catch (error) {
+    result.classList.add("bad");
+    result.textContent = error.message || "Could not upload the image.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Upload Photo";
+  }
+});
+
+// Mobile navigation
+const menuBtn = document.querySelector("#menuBtn");
+const sidebar = document.querySelector("#sidebar");
+
+menuBtn.addEventListener("click", () => {
+  const open = sidebar.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+
+sidebar.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+</body> </html>
 
   </script>
 </body>
