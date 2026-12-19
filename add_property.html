@@ -32,7 +32,11 @@
     <section class="section admin-section">
       <div class="section-heading"><p class="eyebrow">PROPERTY MANAGEMENT</p><h2>New <span>Listing</span></h2></div>
       <div class="admin-panel">
-        <div class="admin-field"><label for="token">Admin token</label><input id="token" type="password" autocomplete="current-password" placeholder="Enter the token configured in config.php" required><div class="admin-hint">The token is sent to the API for this request only. It is not included in the page or saved in your browser.</div></div>
+        <div class="admin-field"><label for="token">Admin token</label><input id="token" type="password" autocomplete="current-password" placeholder="Enter the token configured in config.php" required>
+          <div class="admin-hint">
+  Enter the ADMIN_TOKEN configured in your Cloudflare Worker secrets.
+  The token is sent securely with the API request and is not saved in the page.
+</div></div>
         <form id="property-form">
           <div class="admin-grid">
             <div class="admin-field"><label for="property-type">Property type</label><select id="property-type" name="property_type" required><option value="">Choose a type</option><option value="agricultural">Agricultural</option><option value="house & lot">House &amp; Lot</option><option value="lot only">Lot Only</option><option value="condominium">Condominium</option><option value="commercial">Commercial</option><option value="residential">Residential</option>
@@ -65,12 +69,21 @@
       save.disabled=true;save.textContent='Saving…';
       try{
         const response=await fetch('https://spartan-crest-property-api.berinoyer.workers.dev/api/property',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify(payload)});
-        const raw=await response.text();let answer;try{answer=JSON.parse(raw);}catch{throw new Error(raw.trimStart().startsWith('<?php')?'PHP is not being executed. Open this page through XAMPP Apache, not Live Server or a file:// URL.':'The API returned a non-JSON response. Check that api.php is running through XAMPP.');}
+        const raw = await response.text();
+let answer;
+
+try {
+  answer = JSON.parse(raw);
+} catch {
+  throw new Error(
+    'The Cloudflare Worker API returned an invalid response. Check your Worker deployment and API logs.'
+  );
+}
         if(!response.ok||!answer.success)throw new Error(answer.message||'Could not save the property.');
         const propertyId=answer.data?.id;if(!propertyId)throw new Error('The property saved, but the API did not return its ID.');
         result.className='admin-result ok';result.append(document.createTextNode(`Property saved successfully (ID ${propertyId}). `));
         const photoLink=document.createElement('a');photoLink.href=`image_upload.html?property_id=${encodeURIComponent(propertyId)}`;photoLink.textContent='Upload property photos';result.append(photoLink);
-        const listingLink=document.createElement('a');listingLink.href='property_detail.php?id='+encodeURIComponent(propertyId);listingLink.textContent='View property page';result.append(document.createTextNode(' · '),listingLink);
+        listingLink.href='property_details.html?id='+encodeURIComponent(propertyId); listingLink.textContent='View property page';result.append(document.createTextNode(' · '),listingLink);
         form.reset();
       }catch(error){showError(error.message||'Could not save the property. Check the API and database connection.');}
       finally{save.disabled=false;save.textContent='Save Property';}
