@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11100f">
+
+<title>Manage Properties | SPARTAN CREST Realty and Appraisal</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.admin-section {
+  background: var(--beige);
+  min-height: 75vh;
+}
+
+.admin-hero {
+  min-height: 230px;
+}
+
+.admin-hero .hero-content {
+  padding: 55px 70px;
+}
+
+.admin-hero h2 {
+  font-size: clamp(38px, 4.5vw, 58px);
+}
+
+.dashboard {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.admin-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--maroon);
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  margin-bottom: 25px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: white;
+  min-height: 45px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.toolbar select {
+  min-width: 180px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: #211b19;
+  color: white;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+td {
+  color: var(--black);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.action-buttons button,
+.action-buttons a {
+  padding: 8px 11px;
+  border: 0;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.edit-btn {
+  background: #e8d49c;
+  color: #33240b;
+}
+
+.delete-btn {
+  background: #641a27;
+  color: white;
+}
+
+.photo-btn {
+  background: #211b19;
+  color: white;
+}
+
+.message {
+  padding: 13px;
+  margin-bottom: 15px;
+  display: none;
+  font-size: 14px;
+}
+
+.message.ok {
+  display: block;
+  background: #edf4e8;
+  color: #315b45;
+}
+
+.message.bad {
+  display: block;
+  background: #f9e9e6;
+  color: #641a27;
+}
+
+#editSection {
+  display: none;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: white;
+  font: inherit;
+}
+
+.field textarea {
+  min-height: 110px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  background: #211b19;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  cursor: pointer;
+}
+
+.admin-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+@media(max-width:650px) {
+  .admin-hero .hero-content {
+    padding: 75px 25px 40px;
+  }
+
+  .admin-panel {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" id="menuBtn"
+aria-label="Open navigation">☰</button>
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+  <div class="brand-mark">
+    <img src="Brand%20Icon.png"
+    alt="SPARTAN CREST logo" width="45" height="45">
+  </div>
+
+  <div>
+    <h1>SPARTAN CREST</h1>
+    <span>Realty and Appraisal</span>
+  </div>
+</div>
+
+<nav aria-label="Main navigation">
+  <a href="index.html" class="nav-link">⌂ <span>Home</span></a>
+  <a href="about_us.html" class="nav-link">◈ <span>About Us</span></a>
+  <a href="services.html" class="nav-link">◆ <span>Services</span></a>
+  <a href="properties.html" class="nav-link">▦ <span>Properties</span></a>
+  <a href="contact.html" class="nav-link">✉ <span>Contact</span></a>
+</nav>
+
+<div class="sidebar-footer">
+  <p>“we help build empires,<br>one property at a time”</p>
+</div>
+
+</aside>
+
+<main>
+
+<section class="hero admin-hero">
+<div class="hero-content">
+
+<p class="eyebrow">
+SPARTAN CREST REALTY AND APPRAISAL · ADMIN
+</p>
+
+<h2>Manage Properties.<br>
+<em>Manage Opportunities.</em></h2>
+
+<p class="hero-text">
+View, update, and manage your property listings.
+</p>
+
+</div>
+</section>
+
+<section class="section admin-section">
+
+<div class="dashboard">
+
+<div class="section-heading">
+<p class="eyebrow">PROPERTY MANAGEMENT</p>
+<h2>Property <span>Dashboard</span></h2>
+</div>
+
+<div class="admin-panel">
+
+<div class="field">
+<label for="token">Admin Token</label>
+<input type="password" id="token"
+placeholder="Enter your Cloudflare ADMIN_TOKEN"
+autocomplete="current-password">
+</div>
+
+<div class="toolbar">
+
+<input type="search" id="search"
+placeholder="Search property title or location...">
+
+<select id="typeFilter">
+<option value="">All Property Types</option>
+<option value="agricultural">Agricultural</option>
+<option value="house & lot">House & Lot</option>
+<option value="lot only">Lot Only</option>
+<option value="residential">Residential</option>
+<option value="condominium">Condominium</option>
+<option value="commercial">Commercial</option>
+<option value="industrial warehouse">Industrial Warehouse</option>
+</select>
+
+<button class="btn btn-gold" id="refreshBtn">
+Refresh Listings
+</button>
+
+</div>
+
+<div id="message" class="message" role="status"></div>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Property</th>
+<th>Location</th>
+<th>Selling Price</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="propertyTable">
+<tr>
+<td colspan="5" class="empty">Loading properties...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+</div>
+
+<!-- EDIT PROPERTY SECTION -->
+
+<div class="admin-panel" id="editSection">
+
+<div class="section-heading">
+<p class="eyebrow">PROPERTY INFORMATION</p>
+<h2>Edit <span>Listing</span></h2>
+</div>
+
+<form id="editForm">
+
+<input type="hidden" id="editId">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="editType">Property Type</label>
+<select id="editType" required>
+<option value="agricultural">Agricultural</option>
+<option value="house & lot">House & Lot</option>
+<option value="lot only">Lot Only</option>
+<option value="residential">Residential</option>
+<option value="condominium">Condominium</option>
+<option value="commercial">Commercial</option>
+<option value="industrial warehouse">Industrial Warehouse</option>
+</select>
+</div>
+
+<div class="field">
+<label for="editTitle">Property Title</label>
+<input type="text" id="editTitle"
+maxlength="200" required>
+</div>
+
+<div class="field full">
+<label for="editLocation">Location</label>
+<input type="text" id="editLocation"
+maxlength="255" required>
+</div>
+
+<div class="field">
+<label for="editLand">Land Area (sqm)</label>
+<input type="number" id="editLand"
+min="0.01" step="0.01">
+</div>
+
+<div class="field">
+<label for="editBuilding">Building Floor Area (sqm)</label>
+<input type="number" id="editBuilding"
+min="0.01" step="0.01">
+</div>
+
+<div class="field">
+<label for="editPrice">Selling Price (PHP)</label>
+<input type="number" id="editPrice"
+min="0.01" step="0.01" required>
+</div>
+
+<div class="field">
+<label for="editPriceSqm">Price per sqm</label>
+<input type="number" id="editPriceSqm"
+min="0" step="0.01">
+</div>
+
+<div class="field full">
+<label for="editDescription">Description</label>
+<textarea id="editDescription"
+maxlength="10000"></textarea>
+</div>
+
+</div>
+
+<div class="form-actions">
+
+<button type="submit" class="btn btn-gold"
+id="updateBtn">
+Update Property
+</button>
+
+<button type="button" class="secondary-btn"
+id="cancelEdit">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+<div>
+<strong>SPARTAN CREST Realty and Appraisal</strong><br>
+<small>we help build empires, one property at a time</small>
+</div>
+<small>© <span id="year"></span>
+SPARTAN CREST Realty and Appraisal. All rights reserved.</small>
+</footer>
+
+</main>
+
+<script>
+
+const API =
+"https://spartan-crest-property-api.berinoyer.workers.dev";
+
+const table = document.querySelector("#propertyTable");
+const message = document.querySelector("#message");
+
+let properties = [];
+
+document.querySelector("#year").textContent =
+new Date().getFullYear();
+
+function getToken() {
+  return document.querySelector("#token").value.trim();
+}
+
+function showMessage(text, type = "ok") {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+function clearMessage() {
+  message.textContent = "";
+  message.className = "message";
+}
+
+async function apiRequest(path, options = {}) {
+
+  const response = await fetch(API + path, options);
+  const raw = await response.text();
+
+  let result;
+
+  try {
+    result = JSON.parse(raw);
+  } catch {
+    throw new Error("The API returned an invalid response.");
+  }
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "API request failed.");
+  }
+
+  return result;
+}
+
+
+// LOAD PROPERTY LISTINGS
+
+async function loadProperties() {
+
+  table.innerHTML =
+  '<tr><td colspan="5" class="empty">Loading properties...</td></tr>';
+
+  clearMessage();
+
+  try {
+
+    const result = await apiRequest(
+      "/api/listings?limit=100"
+    );
+
+    properties = result.data.items || [];
+
+    renderProperties();
+
+  } catch (error) {
+
+    table.innerHTML =
+    '<tr><td colspan="5" class="empty">Unable to load properties.</td></tr>';
+
+    showMessage(error.message, "bad");
+
+  }
+}
+
+
+// DISPLAY PROPERTY LISTINGS
+
+function renderProperties() {
+
+  const query =
+  document.querySelector("#search").value.toLowerCase().trim();
+
+  const selectedType =
+  document.querySelector("#typeFilter").value;
+
+  const filtered = properties.filter(property => {
+
+    const matchesSearch =
+      (property.property_title || "").toLowerCase().includes(query) ||
+      (property.location || "").toLowerCase().includes(query);
+
+    const matchesType =
+      !selectedType || property.property_type === selectedType;
+
+    return matchesSearch && matchesType;
+
+  });
+
+  table.replaceChildren();
+
+  if (!filtered.length) {
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 5;
+    cell.className = "empty";
+    cell.textContent = "No matching properties found.";
+
+    row.appendChild(cell);
+    table.appendChild(row);
+
+    return;
+  }
+
+  filtered.forEach(property => {
+
+    const row = document.createElement("tr");
+
+    const id = document.createElement("td");
+    id.textContent = property.id;
+
+    const title = document.createElement("td");
+    title.textContent = property.property_title;
+
+    const location = document.createElement("td");
+    location.textContent = property.location;
+
+    const price = document.createElement("td");
+    price.textContent = Number(property.selling_price)
+      .toLocaleString("en-PH", {
+        style: "currency",
+        currency: "PHP"
+      });
+
+    const actions = document.createElement("td");
+    const buttons = document.createElement("div");
+
+    buttons.className = "action-buttons";
+
+    const editButton = document.createElement("button");
+    editButton.className = "edit-btn";
+    editButton.textContent = "Edit";
+    editButton.addEventListener("click", () => editProperty(property.id));
+
+    const photoButton = document.createElement("a");
+    photoButton.className = "photo-btn";
+    photoButton.textContent = "Photos";
+    photoButton.href =
+      "image_upload.html?property_id=" +
+      encodeURIComponent(property.id);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-btn";
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => deleteProperty(property.id));
+
+    buttons.append(editButton, photoButton, deleteButton);
+    actions.appendChild(buttons);
+
+    row.append(id, title, location, price, actions);
+
+    table.appendChild(row);
+
+  });
+
+}
+
+
+// EDIT PROPERTY
+
+async function editProperty(id) {
+
+  clearMessage();
+
+  try {
+
+    const result = await apiRequest(
+      "/api/property?id=" + encodeURIComponent(id)
+    );
+
+    const p = result.data;
+
+    document.querySelector("#editId").value = p.id;
+    document.querySelector("#editType").value = p.property_type;
+    document.querySelector("#editTitle").value = p.property_title || "";
+    document.querySelector("#editLocation").value = p.location || "";
+    document.querySelector("#editLand").value = p.land_area ?? "";
+    document.querySelector("#editBuilding").value =
+      p.building_floor_area ?? "";
+    document.querySelector("#editPrice").value = p.selling_price ?? "";
+    document.querySelector("#editPriceSqm").value = p.price_per_sqm ?? "";
+    document.querySelector("#editDescription").value = p.description || "";
+
+    document.querySelector("#editSection").style.display = "block";
+
+    document.querySelector("#editSection").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+
+    showMessage(error.message, "bad");
+
+  }
+
+}
+
+
+// SAVE PROPERTY CHANGES
+
+document.querySelector("#editForm").addEventListener(
+"submit", async event => {
+
+  event.preventDefault();
+
+  const token = getToken();
+
+  if (!token) {
+    showMessage("Enter your Admin Token first.", "bad");
+    return;
+  }
+
+  const id = document.querySelector("#editId").value;
+
+  const payload = {
+    property_type: document.querySelector("#editType").value,
+    property_title: document.querySelector("#editTitle").value.trim(),
+    location: document.querySelector("#editLocation").value.trim(),
+    land_area: document.querySelector("#editLand").value,
+    building_floor_area: document.querySelector("#editBuilding").value,
+    selling_price: Number(document.querySelector("#editPrice").value),
+    price_per_sqm: document.querySelector("#editPriceSqm").value,
+    description: document.querySelector("#editDescription").value.trim()
+  };
+
+  const button = document.querySelector("#updateBtn");
+
+  button.disabled = true;
+  button.textContent = "Updating...";
+
+  try {
+
+    await apiRequest(
+      "/api/property?id=" + encodeURIComponent(id),
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    showMessage("Property updated successfully.", "ok");
+
+    document.querySelector("#editSection").style.display = "none";
+
+    await loadProperties();
+
+  } catch (error) {
+
+    showMessage(error.message, "bad");
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Update Property";
+
+  }
+
+});
+
+
+// CANCEL EDITING
+
+document.querySelector("#cancelEdit").addEventListener("click", () => {
+
+  document.querySelector("#editSection").style.display = "none";
+
+});
+
+
+// DELETE PROPERTY
+
+async function deleteProperty(id) {
+
+  const token = getToken();
+
+  if (!token) {
+    showMessage("Enter your Admin Token first.", "bad");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Are you sure you want to delete property ID " + id +
+    "?\n\nThis action may also affect its associated photos."
+  );
+
+  if (!confirmed) return;
+
+  try {
+
+    await apiRequest(
+      "/api/property?id=" + encodeURIComponent(id),
+      {
+        method: "DELETE",
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      }
+    );
+
+    showMessage("Delete request completed.", "ok");
+
+    await loadProperties();
+
+  } catch (error) {
+
+    showMessage(error.message, "bad");
+
+  }
+
+}
+
+
+// SEARCH AND FILTER
+
+document.querySelector("#search").addEventListener(
+"input", renderProperties
+);
+
+document.querySelector("#typeFilter").addEventListener(
+"change", renderProperties
+);
+
+document.querySelector("#refreshBtn").addEventListener(
+"click", loadProperties
+);
+
+
+// SIDEBAR
+
+const menuBtn = document.querySelector("#menuBtn");
+const sidebar = document.querySelector("#sidebar");
+
+menuBtn.addEventListener("click", () => {
+
+  const open = sidebar.classList.toggle("open");
+
+  menuBtn.setAttribute("aria-expanded", String(open));
+
+});
+
+sidebar.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    sidebar.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+
+  });
+
+});
+
+
+// INITIALIZE
+
+loadProperties();
+
+</script>
+
+</body>
+</html>
