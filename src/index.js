@@ -98,11 +98,12 @@ async function uploadToGitHub(env, file, propertyId) {
     {
       method: "PUT",
       headers: {
-        "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json",
-        "X-GitHub-Api-Version": "2022-11-28"
-      },
+  "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
+  "Accept": "application/vnd.github+json",
+  "Content-Type": "application/json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  "User-Agent": "SPARTAN-CREST-Property-API"
+},
       body: JSON.stringify({
         message: `Upload property ${propertyId} photo`,
         content: bytesToBase64(bytes),
