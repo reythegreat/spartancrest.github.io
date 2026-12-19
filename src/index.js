@@ -112,10 +112,21 @@ async function uploadToGitHub(env, file, propertyId) {
   );
 
   if (!githubResponse.ok) {
-    const errorText = await githubResponse.text();
-    console.error("GitHub upload failed:", errorText);
-    throw new Error("GitHub image upload failed.");
-  }
+  const errorText = await githubResponse.text();
+
+  let githubMessage = errorText;
+
+  try {
+    const errorData = JSON.parse(errorText);
+    githubMessage = errorData.message || errorText;
+  } catch (e) {}
+
+  console.error("GitHub upload failed:", githubResponse.status, githubMessage);
+
+  throw new Error(
+    `GitHub API error ${githubResponse.status}: ${githubMessage}`
+  );
+}
 
   return `https://raw.githubusercontent.com/reythegreat/spartancrest.github.io/main/${filePath}`;
 }
