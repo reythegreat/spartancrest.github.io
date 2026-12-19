@@ -363,6 +363,7 @@
 </footer>
 
 <script>
+
 const API =
   "https://spartan-crest-property-api.berinoyer.workers.dev/api/property";
 
@@ -370,6 +371,9 @@ const params = new URLSearchParams(window.location.search);
 const propertyId = params.get("id");
 
 const content = document.querySelector("#content");
+const lightbox = document.querySelector("#lightbox");
+const lightboxImage = document.querySelector("#lightboxImage");
+const lightboxCounter = document.querySelector("#lightboxCounter");
 
 let photos = [];
 let currentPhoto = 0;
@@ -390,14 +394,22 @@ const money = value =>
     maximumFractionDigits: 0
   }).format(Number(value) || 0);
 
+
+// ========================================
+// MAIN PHOTO GALLERY
+// ========================================
+
 function showPhoto(index) {
+
   if (!photos.length) return;
 
   currentPhoto = (index + photos.length) % photos.length;
 
   const photo = photos[currentPhoto];
 
-  document.querySelector("#mainPhoto").src = photo.image_path;
+  document.querySelector("#mainPhoto").src =
+    photo.image_path;
+
   document.querySelector("#mainPhoto").alt =
     photo.alt_text || "Property photo";
 
@@ -405,7 +417,9 @@ function showPhoto(index) {
     `Photo ${currentPhoto + 1} of ${photos.length}`;
 
   document.querySelectorAll(".thumbnails img").forEach((img, i) => {
+
     img.classList.toggle("active", i === currentPhoto);
+
   });
 
   document.querySelector("#prevPhoto").disabled =
@@ -413,10 +427,60 @@ function showPhoto(index) {
 
   document.querySelector("#nextPhoto").disabled =
     photos.length <= 1;
+
 }
 
+
+// ========================================
+// FULL-SCREEN PHOTO VIEWER
+// ========================================
+
+function openLightbox() {
+
+  if (!photos.length) return;
+
+  updateLightbox();
+
+  lightbox.classList.add("open");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+
+function updateLightbox() {
+
+  if (!photos.length) return;
+
+  lightboxImage.src = photos[currentPhoto].image_path;
+
+  lightboxImage.alt =
+    photos[currentPhoto].alt_text || "Enlarged property photo";
+
+  lightboxCounter.textContent =
+    `Photo ${currentPhoto + 1} of ${photos.length}`;
+
+}
+
+
+function closeLightbox() {
+
+  lightbox.classList.remove("open");
+
+  document.body.style.overflow = "";
+
+}
+
+
+// ========================================
+// DISPLAY PROPERTY INFORMATION
+// ========================================
+
 function renderProperty(property) {
-  photos = property.images || [];
+
+  photos = Array.isArray(property.images)
+    ? property.images
+    : [];
 
   const gallery = photos.length
     ? `
@@ -428,12 +492,21 @@ function renderProperty(property) {
              alt="Property photo">
 
         <div class="gallery-controls">
-          <button id="prevPhoto" type="button">← Previous</button>
+
+          <button id="prevPhoto" type="button">
+            ← Previous
+          </button>
+
           <span id="photoCount"></span>
-          <button id="nextPhoto" type="button">Next →</button>
+
+          <button id="nextPhoto" type="button">
+            Next →
+          </button>
+
         </div>
 
         <div class="thumbnails">
+
           ${photos.map((photo, index) => `
             <img
               src="${escapeHtml(photo.image_path)}"
@@ -441,6 +514,7 @@ function renderProperty(property) {
               data-index="${index}"
               loading="lazy">
           `).join("")}
+
         </div>
 
       </div>
@@ -450,6 +524,7 @@ function renderProperty(property) {
   content.className = "property";
 
   content.innerHTML = `
+
     <h2>${escapeHtml(property.property_title)}</h2>
 
     <p class="location">
@@ -462,7 +537,9 @@ function renderProperty(property) {
 
     ${gallery}
 
-    <h3 class="section-title">Property Information</h3>
+    <h3 class="section-title">
+      Property Information
+    </h3>
 
     <div class="details-grid">
 
@@ -499,7 +576,9 @@ function renderProperty(property) {
 
     </div>
 
-    <h3 class="section-title">Property Description</h3>
+    <h3 class="section-title">
+      Property Description
+    </h3>
 
     <p class="description">
       ${escapeHtml(property.description || "No description available.")}
@@ -508,49 +587,128 @@ function renderProperty(property) {
     <a class="contact-button" href="contact.html">
       Inquire About This Property
     </a>
+
   `;
 
+
+  // Initialize gallery controls
+
   if (photos.length) {
+
     showPhoto(0);
 
     document.querySelector("#prevPhoto").addEventListener("click", () => {
+
       showPhoto(currentPhoto - 1);
+
     });
 
     document.querySelector("#nextPhoto").addEventListener("click", () => {
+
       showPhoto(currentPhoto + 1);
+
     });
 
     document.querySelectorAll(".thumbnails img").forEach(img => {
+
       img.addEventListener("click", () => {
+
         showPhoto(Number(img.dataset.index));
+
       });
+
     });
 
-    function openLightbox() {
-  updateLightbox();
-  document.querySelector("#lightbox").classList.add("open");
-}
+    document.querySelector("#mainPhoto").addEventListener("click", openLightbox);
 
-function updateLightbox() {
-  document.querySelector("#lightboxImage").src =
-    photos[currentPhoto].image_path;
-
-  document.querySelector("#lightboxCounter").textContent =
-    `Photo ${currentPhoto + 1} of ${photos.length}`;
-}
-
-document.querySelector("#mainPhoto").addEventListener("click", openLightbox);
   }
+
 }
+
+
+// ========================================
+// LIGHTBOX NAVIGATION
+// ========================================
+
+document.querySelector("#closeLightbox").addEventListener("click", closeLightbox);
+
+document.querySelector("#lightboxPrev").addEventListener("click", () => {
+
+  showPhoto(currentPhoto - 1);
+
+  updateLightbox();
+
+});
+
+document.querySelector("#lightboxNext").addEventListener("click", () => {
+
+  showPhoto(currentPhoto + 1);
+
+  updateLightbox();
+
+});
+
+
+// Close when clicking outside the photo
+
+lightbox.addEventListener("click", event => {
+
+  if (event.target === lightbox) {
+
+    closeLightbox();
+
+  }
+
+});
+
+
+// Keyboard navigation
+
+document.addEventListener("keydown", event => {
+
+  if (!lightbox.classList.contains("open")) return;
+
+  if (event.key === "Escape") {
+
+    closeLightbox();
+
+  }
+
+  if (event.key === "ArrowLeft") {
+
+    showPhoto(currentPhoto - 1);
+
+    updateLightbox();
+
+  }
+
+  if (event.key === "ArrowRight") {
+
+    showPhoto(currentPhoto + 1);
+
+    updateLightbox();
+
+  }
+
+});
+
+
+// ========================================
+// LOAD PROPERTY FROM API
+// ========================================
 
 async function loadProperty() {
+
   if (!propertyId || !/^\d+$/.test(propertyId)) {
+
     content.textContent = "Invalid property ID.";
+
     return;
+
   }
 
   try {
+
     const response = await fetch(
       `${API}?id=${encodeURIComponent(propertyId)}`
     );
@@ -558,71 +716,34 @@ async function loadProperty() {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
+
       throw new Error(result.message || "Unable to load property.");
+
     }
 
     renderProperty(result.data);
 
   } catch (error) {
+
     content.textContent = error.message;
+
   }
+
 }
 
-function closeLightbox() {
-  document.querySelector("#lightbox").classList.remove("open");
-}
 
-document.querySelector("#closeLightbox").addEventListener("click", closeLightbox);
-
-document.querySelector("#lightbox").addEventListener("click", event => {
-  if (event.target.id === "lightbox") {
-    closeLightbox();
-  }
-});
-
-document.querySelector("#lightboxPrev").addEventListener("click", () => {
-  showPhoto(currentPhoto - 1);
-  updateLightbox();
-});
-
-document.querySelector("#lightboxNext").addEventListener("click", () => {
-  showPhoto(currentPhoto + 1);
-  updateLightbox();
-});
-
-document.addEventListener("keydown", event => {
-
-  const lightbox = document.querySelector("#lightbox");
-
-  if (!lightbox.classList.contains("open")) return;
-
-  if (event.key === "Escape") {
-    closeLightbox();
-  }
-
-  if (event.key === "ArrowLeft") {
-    showPhoto(currentPhoto - 1);
-    updateLightbox();
-  }
-
-  if (event.key === "ArrowRight") {
-    showPhoto(currentPhoto + 1);
-    updateLightbox();
-  }
-
-});
-
-document.querySelector("#lightbox").addEventListener("click", event => {
-  if (event.target.id === "lightbox") {
-    event.currentTarget.classList.remove("open");
-  }
-});
+// ========================================
+// FOOTER YEAR
+// ========================================
 
 document.querySelector("#year").textContent =
   new Date().getFullYear();
 
-loadProperty();
-</script>
 
+// Start loading property
+
+loadProperty();
+
+</script>
 </body>
 </html>
