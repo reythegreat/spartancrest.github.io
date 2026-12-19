@@ -319,10 +319,12 @@ form.addEventListener("submit", async event => {
       }
 
       if (!response.ok || !payload.success) {
-        throw new Error(
-          payload.message || `Failed to upload ${file.name}.`
-        );
-      }
+  throw new Error(
+    `${payload.message || "Upload failed."} ${
+      payload.error || ""
+    }`
+  );
+}
 
       uploaded++;
 
