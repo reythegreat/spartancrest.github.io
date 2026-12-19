@@ -307,6 +307,10 @@
       .gallery-controls button {
         padding: 10px 12px;
       }
+      .lightbox-nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
     }
   </style>
 </head>
@@ -459,6 +463,12 @@ function updateLightbox() {
 
   lightboxCounter.textContent =
     `Photo ${currentPhoto + 1} of ${photos.length}`;
+
+  document.querySelector("#lightboxPrev").disabled =
+  photos.length <= 1;
+
+document.querySelector("#lightboxNext").disabled =
+  photos.length <= 1;
 
 }
 
