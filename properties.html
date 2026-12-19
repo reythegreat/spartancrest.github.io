@@ -131,7 +131,11 @@ function renderCard(item) {
       : item.price_per_sqm;
 
   return `
-    <article class="property-card">
+    <article class="property-card"
+      data-property-id="${escapeHtml(item.id)}"
+      tabindex="0"
+      role="link"
+      aria-label="View details for ${escapeHtml(title)}">
       <div class="property-img">
         ${image}
         <span class="type-badge">${escapeHtml(label)}</span>
@@ -165,9 +169,9 @@ function renderCard(item) {
         </p>
 
         <a class="btn btn-gold detail-link"
-           href="contact.html">
-          Inquire About This Property
-        </a>
+   href="property_details.html?id=${encodeURIComponent(item.id)}">
+  View Property Details
+</a>
       </div>
     </article>
   `;
@@ -229,7 +233,30 @@ async function load() {
     document.querySelector('#pager').hidden = true;
   }
 }
+    
+grid.addEventListener('click', event => {
+  if (event.target.closest('a')) return;
 
+  const card = event.target.closest('.property-card');
+
+  if (card) {
+    window.location.href =
+      `property_details.html?id=${encodeURIComponent(card.dataset.propertyId)}`;
+  }
+});
+
+grid.addEventListener('keydown', event => {
+  if (
+    event.target.classList.contains('property-card') &&
+    (event.key === 'Enter' || event.key === ' ')
+  ) {
+    event.preventDefault();
+
+    window.location.href =
+      `property_details.html?id=${encodeURIComponent(event.target.dataset.propertyId)}`;
+  }
+});
+    
 form.addEventListener('submit', event => {
   event.preventDefault();
   page = 0;
