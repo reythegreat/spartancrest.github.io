@@ -761,7 +761,6 @@ footer small {
   .property-grid {
     grid-template-columns: 1fr 1fr;
   }
-}
 
 /* =================================
    MOBILE RESPONSIVE
@@ -845,5 +844,63 @@ footer small {
   background: var(--gold);
   color: var(--black);
   transform: rotate(45deg);
+}
+/* =====================================
+   UNIVERSAL SIDEBAR NAVIGATION
+===================================== */
+
+/* Navigation hover effect */
+.sidebar .nav-link {
+    transition: 
+        background 0.25s ease,
+        color 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+/* Gold hover effect */
+.sidebar .nav-link:hover {
+    background: var(--gold);
+    color: var(--black);
+    padding-left: 28px;
+}
+
+/* Persistent active page indicator */
+.sidebar .nav-link.active {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+    border-left: 4px solid var(--deep-gold);
+}
+
+/* Menu button */
+.menu-btn {
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Desktop sidebar collapse */
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+body.sidebar-collapsed main {
+    margin-left: 0;
+}
+
+/* Mobile sidebar */
+@media (max-width: 900px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    body.sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+    }
 }
 }
