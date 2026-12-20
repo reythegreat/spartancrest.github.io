@@ -1,11 +1,3 @@
-/* ==========================================================
-   SPARTAN CREST — HOMEPAGE DESIGN REFINEMENT
-   Append this block to the END of your existing style.css.
-   It changes presentation only; it does not alter page scripts,
-   API endpoints, property data, uploads, or gallery behavior.
-========================================================== */
-
-/* Consistent page alignment */
 :root {
   --sidebar-width: 260px;
   --section-space: clamp(56px, 7vw, 92px);
