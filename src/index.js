@@ -164,10 +164,10 @@ function cleanProperty(data) {
     selling_price: Number(data.selling_price),
     price_per_sqm: validNumber(data.price_per_sqm)
       ? Number(data.price_per_sqm) : null,
-    description: data.description || ""
+    description: data.description || "",
+    status: data.status || "available"
   };
 }
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
