@@ -124,6 +124,20 @@ td {
   color: white;
 }
 
+.status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status-available { background: #e5f2e8; color: #23613a; }
+.status-reserved { background: #fff1c9; color: #805b00; }
+.status-sold { background: #f8e1e1; color: #8b2525; }
+.status-rented { background: #e1edfb; color: #24558a; }
+
 .message {
   padding: 13px;
   margin-bottom: 15px;
@@ -330,13 +344,14 @@ Refresh Listings
 <th>Property</th>
 <th>Location</th>
 <th>Selling Price</th>
+<th>Status</th>
 <th>Actions</th>
 </tr>
 </thead>
 
 <tbody id="propertyTable">
 <tr>
-<td colspan="5" class="empty">Loading properties...</td>
+<td colspan="6" class="empty">Loading properties...</td>
 </tr>
 </tbody>
 </table>
@@ -401,6 +416,16 @@ min="0.01" step="0.01">
 <label for="editPrice">Selling Price (PHP)</label>
 <input type="number" id="editPrice"
 min="0.01" step="0.01" required>
+</div>
+
+<div class="field">
+<label for="editStatus">Listing Status</label>
+<select id="editStatus" required>
+<option value="available">Available</option>
+<option value="reserved">Reserved</option>
+<option value="sold">Sold</option>
+<option value="rented">Rented</option>
+</select>
 </div>
 
 <div class="field">
@@ -502,7 +527,7 @@ async function apiRequest(path, options = {}) {
 async function loadProperties() {
 
   table.innerHTML =
-  '<tr><td colspan="5" class="empty">Loading properties...</td></tr>';
+  '<tr><td colspan="6" class="empty">Loading properties...</td></tr>';
 
   clearMessage();
 
@@ -519,7 +544,7 @@ async function loadProperties() {
   } catch (error) {
 
     table.innerHTML =
-    '<tr><td colspan="5" class="empty">Unable to load properties.</td></tr>';
+    '<tr><td colspan="6" class="empty">Unable to load properties.</td></tr>';
 
     showMessage(error.message, "bad");
 
@@ -587,6 +612,13 @@ function renderProperties() {
         currency: "PHP"
       });
 
+    const status = document.createElement("td");
+    const badge = document.createElement("span");
+    const statusValue = property.status || "available";
+    badge.className = "status-badge status-" + statusValue;
+    badge.textContent = statusValue;
+    status.appendChild(badge);
+
     const actions = document.createElement("td");
     const buttons = document.createElement("div");
 
@@ -612,7 +644,7 @@ function renderProperties() {
     buttons.append(editButton, photoButton, deleteButton);
     actions.appendChild(buttons);
 
-    row.append(id, title, location, price, actions);
+    row.append(id, title, location, price, status, actions);
 
     table.appendChild(row);
 
@@ -644,6 +676,7 @@ async function editProperty(id) {
       p.building_floor_area ?? "";
     document.querySelector("#editPrice").value = p.selling_price ?? "";
     document.querySelector("#editPriceSqm").value = p.price_per_sqm ?? "";
+    document.querySelector("#editStatus").value = p.status || "available";
     document.querySelector("#editDescription").value = p.description || "";
 
     document.querySelector("#editSection").style.display = "block";
@@ -685,7 +718,8 @@ document.querySelector("#editForm").addEventListener(
     building_floor_area: document.querySelector("#editBuilding").value,
     selling_price: Number(document.querySelector("#editPrice").value),
     price_per_sqm: document.querySelector("#editPriceSqm").value,
-    description: document.querySelector("#editDescription").value.trim()
+    description: document.querySelector("#editDescription").value.trim(),
+    status: document.querySelector("#editStatus").value
   };
 
   const button = document.querySelector("#updateBtn");
