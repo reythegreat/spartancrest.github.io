@@ -801,7 +801,6 @@ footer small {
     grid-template-columns: 1fr;
     gap: 0;
   }
-}
 
 .secret-admin-btn {
   display: inline-flex;
@@ -822,4 +821,5 @@ footer small {
   background: var(--gold);
   color: var(--black);
   transform: rotate(45deg);
+}
 }
