@@ -821,5 +821,29 @@ footer small {
   background: var(--gold);
   color: var(--black);
   transform: rotate(45deg);
+
+}
+
+/* Discreet Property Management Button */
+.secret-admin-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--deep-gold);
+  border-radius: 50%;
+  color: var(--deep-gold);
+  background: transparent;
+  font-size: 19px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.secret-admin-btn:hover {
+  background: var(--gold);
+  color: var(--black);
+  transform: rotate(45deg);
 }
 }
