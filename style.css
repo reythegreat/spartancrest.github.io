@@ -438,3 +438,100 @@ footer {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* =========================================
+   SPARTAN CREST SIDEBAR - FINAL FIX
+========================================= */
+
+/* Sidebar appearance */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #11100F, #32151C);
+    border-right: 2px solid #D6A72C;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    z-index: 50;
+}
+
+/* Navigation links */
+.nav-link {
+    border-radius: 4px;
+    margin-bottom: 5px;
+    transition: all 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(214,167,44,0.15);
+    color: #D6A72C;
+    border-left-color: #D6A72C;
+}
+
+/* Gold menu button */
+.menu-btn {
+    display: block !important;
+    position: fixed;
+    left: 275px;
+    top: 18px;
+    width: 46px;
+    height: 46px;
+    background: #D6A72C;
+    color: #11100F;
+    border: 1px solid #9A7114;
+    border-radius: 5px;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: left 0.3s ease, background 0.2s ease;
+}
+
+.menu-btn:hover {
+    background: #F0C34B;
+}
+
+/* Main content */
+main {
+    margin-left: 260px;
+    transition: margin-left 0.3s ease;
+}
+
+/* Desktop: hide sidebar */
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+body.sidebar-collapsed main {
+    margin-left: 0;
+}
+
+body.sidebar-collapsed .menu-btn {
+    left: 18px;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: min(290px, 86vw);
+        transform: translateX(-105%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    main {
+        margin-left: 0;
+    }
+
+    .menu-btn {
+        left: 18px;
+        top: 18px;
+    }
+
+    body.sidebar-collapsed .sidebar {
+        transform: translateX(-105%);
+    }
+}
