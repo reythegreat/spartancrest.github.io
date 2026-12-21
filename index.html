@@ -138,33 +138,7 @@
     form.addEventListener('submit',event=>{event.preventDefault();page=0;load();});
     document.querySelector('#prev').addEventListener('click',()=>{if(page>0){page--;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
     document.querySelector('#next').addEventListener('click',()=>{if((page+1)*PAGE_SIZE<total){page++;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
-    const menuBtn = document.querySelector('#menuBtn');
-const sidebar = document.querySelector('#sidebar');
-
-menuBtn.setAttribute('aria-expanded', 'false');
-
-menuBtn.addEventListener('click', () => {
-
-    if (window.innerWidth <= 900) {
-
-        sidebar.classList.toggle('open');
-
-        menuBtn.setAttribute(
-            'aria-expanded',
-            String(sidebar.classList.contains('open'))
-        );
-
-    } else {
-
-        document.body.classList.toggle('sidebar-collapsed');
-
-        menuBtn.setAttribute(
-            'aria-expanded',
-            String(!document.body.classList.contains('sidebar-collapsed'))
-        );
-
-    }
-
+    
 });
 
 /* Close sidebar after navigation on mobile */
