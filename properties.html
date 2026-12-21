@@ -285,25 +285,11 @@ document.querySelector('#next').addEventListener('click', () => {
   }
 });
 
-const menuBtn = document.querySelector('#menuBtn');
-const sidebar = document.querySelector('#sidebar');
-
-menuBtn.addEventListener('click', () => {
-  const open = sidebar.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-
-sidebar.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    sidebar.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  });
-});
-
 document.querySelector('#year').textContent =
   new Date().getFullYear();
 
 load();
 </script>
+  <script src="script.js"></script>
 </body>
 </html>
