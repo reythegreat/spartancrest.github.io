@@ -48,3 +48,27 @@ document.getElementById("menuBtn").addEventListener("click",()=>sidebar.classLis
 document.querySelectorAll(".nav-link").forEach(link =>
   link.addEventListener("click",()=>sidebar.classList.remove("open"))
 );
+
+// AUTOMATIC ACTIVE PAGE DETECTION
+
+const currentPage = window.location.pathname
+    .split("/")
+    .pop()
+    .toLowerCase() || "index.html";
+
+sidebar.querySelectorAll(".nav-link").forEach(link => {
+
+    const linkPage = link.getAttribute("href")
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    link.classList.remove("active");
+    link.removeAttribute("aria-current");
+
+    if (linkPage === currentPage) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+    }
+
+});
