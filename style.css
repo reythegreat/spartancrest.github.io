@@ -920,4 +920,121 @@ body.sidebar-collapsed main {
         transform: translateX(-100%);
     }
 }
+/* =================================
+   PROFESSIONAL UPDATES GALLERY
+================================= */
+
+.updates-gallery {
+  padding: 85px 25px;
+  background: var(--white);
+  text-align: center;
+}
+
+.updates-heading {
+  max-width: 750px;
+  margin: 0 auto 38px;
+}
+
+.updates-heading h2 {
+  font: 600 clamp(32px, 4vw, 48px)/1.2 "Playfair Display";
+  margin-bottom: 16px;
+}
+
+.updates-heading h2 span {
+  color: var(--maroon);
+}
+
+.updates-heading > p:last-child {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.updates-container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.updates-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--black);
+  border: 5px solid white;
+  box-shadow: 0 12px 35px rgba(0,0,0,.13);
+}
+
+.updates-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .35s ease;
+}
+
+.updates-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 18px;
+  background: linear-gradient(transparent, rgba(0,0,0,.8));
+  color: white;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.updates-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.updates-controls button {
+  min-width: 125px;
+  padding: 13px 20px;
+  border: 1px solid var(--deep-gold);
+  background: var(--black);
+  color: var(--gold);
+  font: 600 14px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.updates-controls button:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+#updatesCounter {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media(max-width:560px) {
+
+  .updates-gallery {
+    padding: 60px 18px;
+  }
+
+  .updates-image-wrapper {
+    aspect-ratio: 4 / 3;
+  }
+
+  .updates-controls {
+    gap: 10px;
+  }
+
+  .updates-controls button {
+    min-width: 0;
+    padding: 12px 13px;
+    font-size: 12px;
+  }
+
+}
 }
