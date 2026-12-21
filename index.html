@@ -205,5 +205,85 @@ sidebar.querySelectorAll('.nav-link').forEach(link => {
     load();
   </script>
   <script src="script.js"></script>
+  <script>
+/* =================================
+   PROFESSIONAL UPDATES SLIDESHOW
+================================= */
+
+(function () {
+
+  const updates = [
+    {
+      image: "images/professional-updates/update-01.jpg",
+      caption: "Professional Activity"
+    },
+    {
+      image: "images/professional-updates/update-02.jpg",
+      caption: "Property Inspection"
+    },
+    {
+      image: "images/professional-updates/update-03.jpg",
+      caption: "Professional Development"
+    }
+  ];
+
+  const image = document.getElementById("updatesImage");
+  const caption = document.getElementById("updatesCaption");
+  const counter = document.getElementById("updatesCounter");
+  const previous = document.getElementById("updatesPrev");
+  const next = document.getElementById("updatesNext");
+
+  if (!image || !caption || !counter || !previous || !next) {
+    return;
+  }
+
+  let currentIndex = 0;
+  let slideshow;
+
+  function showUpdate(index) {
+
+    currentIndex = (index + updates.length) % updates.length;
+
+    image.style.opacity = "0";
+
+    setTimeout(function () {
+
+      image.src = updates[currentIndex].image;
+      image.alt = updates[currentIndex].caption;
+
+      caption.textContent = updates[currentIndex].caption;
+
+      counter.textContent =
+        `${currentIndex + 1} / ${updates.length}`;
+
+      image.style.opacity = "1";
+
+    }, 180);
+
+  }
+
+  function startSlideshow() {
+    clearInterval(slideshow);
+
+    slideshow = setInterval(function () {
+      showUpdate(currentIndex + 1);
+    }, 3000);
+  }
+
+  previous.addEventListener("click", function () {
+    showUpdate(currentIndex - 1);
+    startSlideshow();
+  });
+
+  next.addEventListener("click", function () {
+    showUpdate(currentIndex + 1);
+    startSlideshow();
+  });
+
+  showUpdate(0);
+  startSlideshow();
+
+})();
+</script>
 </body>
 </html>
