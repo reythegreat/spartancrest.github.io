@@ -576,7 +576,21 @@ if (method === "POST" && path === "/api/upload-photo") {
           message: "Delete request completed."
         });
       }
+      // GET PROFESSIONAL UPDATES
+if (method === "GET" && path === "/api/professional-updates") {
 
+  const result = await env.DB.prepare(
+    `SELECT id, image_path, caption, sort_order, created_at
+     FROM professional_updates
+     ORDER BY sort_order ASC, created_at DESC`
+  ).all();
+
+  return response(request, {
+    success: true,
+    message: "Professional updates retrieved successfully.",
+    data: result.results || []
+  });
+}
       // Serve website files for non-API requests
       if (env.ASSETS) {
         return env.ASSETS.fetch(request);
