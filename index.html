@@ -115,30 +115,28 @@
 
 </section>
     <section class="section properties listing-section" id="available-properties">
-      <div class="section-heading">
-        <p class="eyebrow">FIND YOUR NEXT OPPORTUNITY</p>
-        <h2>Available <span>Properties</span></h2>
-      </div>
-      <form class="property-tools" id="filters">
-        <input id="q" name="q" type="search" placeholder="Search property or location…" aria-label="Search property or location">
-        <select id="type" name="type" aria-label="Property type">
-          <option value="">All Property Types</option>
-          <option value="agricultural">Agricultural</option>
-          <option value="house &amp; lot">House &amp; Lot</option>
-          <option value="lot only">Lot Only</option>
-          <option value="condominium">Condominium</option>
-          <option value="commercial">Commercial</option>
-        </select>
-        <input id="minPrice" name="min_price" type="number" min="0" placeholder="Min. price ₱" aria-label="Minimum price">
-        <input id="maxPrice" name="max_price" type="number" min="0" placeholder="Max. price ₱" aria-label="Maximum price">
-        <button class="search-submit" type="submit">Search</button>
-      </form>
-      <p class="listing-count" id="count" aria-live="polite">Loading available properties…</p>
-      <div class="property-grid" id="propertyGrid" aria-live="polite"></div>
-      <div class="browser-pager" id="pager" hidden>
-        <button id="prev" type="button">← Previous</button><span id="pageLabel"></span><button id="next" type="button">Next →</button>
-      </div>
-    </section>
+
+  <div class="section-heading">
+    <p class="eyebrow">FIND YOUR NEXT OPPORTUNITY</p>
+    <h2>Available <span>Properties</span></h2>
+    <p>Explore our latest available property listings.</p>
+  </div>
+
+  <p class="listing-count" id="count">Loading properties...</p>
+
+  <div class="property-carousel">
+    <div class="property-grid" id="propertyGrid">
+      <div class="property-track" id="propertyTrack"></div>
+    </div>
+  </div>
+
+  <div class="browser-pager" id="pager">
+    <button id="prev" type="button" disabled>← Previous</button>
+    <span id="pageLabel">0 / 0</span>
+    <button id="next" type="button" disabled>Next →</button>
+  </div>
+
+</section>
 
     <footer>
       <div><strong>SPARTAN CREST Realty and Appraisal</strong><br><small>we help build empires, one property at a time</small></div>
