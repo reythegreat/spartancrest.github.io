@@ -71,6 +71,9 @@
      PROFESSIONAL UPDATES GALLERY
 ================================= -->
 
+
+<!-- PROFESSIONAL UPDATES GALLERY -->
+
 <section class="updates-gallery" id="professional-updates">
 
   <div class="updates-heading">
@@ -85,32 +88,32 @@
   <div class="updates-container">
 
     <div class="updates-image-wrapper">
-
       <img
         id="updatesImage"
-        src="images/professional-updates/update-01.jpg"
         alt="SPARTAN CREST professional activity"
+        decoding="async"
       >
 
       <div class="updates-caption">
-        <span id="updatesCaption">Professional Activity</span>
+        <span id="updatesCaption">Loading professional updates...</span>
       </div>
-
     </div>
 
     <div class="updates-controls">
 
-      <button type="button" id="updatesPrev">
+      <button type="button" id="updatesPrev" disabled>
         &#8592; Previous
       </button>
 
-      <span id="updatesCounter" aria-live="polite">1 / 3</span>
+      <span id="updatesCounter" aria-live="polite">0 / 0</span>
 
-      <button type="button" id="updatesNext">
+      <button type="button" id="updatesNext" disabled>
         Next &#8594;
       </button>
 
     </div>
+
+    <p id="updatesStatus" class="updates-status" aria-live="polite"></p>
 
   </div>
 
