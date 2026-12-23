@@ -157,7 +157,10 @@
       const label=(item.property_type||'Property').replace(/\b\w/g,char=>char.toUpperCase());
       const image=item.image_path?`<img src="${escapeHtml(item.image_path)}" alt="${escapeHtml(item.alt_text||title)}" loading="lazy">`:`<div class="no-photo">Property photo coming soon</div>`;
       const pricePer=item.price_per_sqm==null&&Number(item.land_area)>0?Number(item.selling_price)/Number(item.land_area):item.price_per_sqm;
-      return `<article class="property-card"><div class="property-img">${image}<span class="type-badge">${escapeHtml(label)}</span></div><div class="property-body"><span class="tag">FEATURED LISTING</span><h3>${escapeHtml(title)}</h3><p class="location">⌖ ${escapeHtml(item.location||'')}</p><p class="price">${money(item.selling_price)}${pricePer==null?'':`<span class="price-per">${money(pricePer)} per sqm</span>`}</p><p class="details">Land area: ${area(item.land_area)}<br>Building area: ${area(item.building_floor_area)}${item.description?`<br>${escapeHtml(item.description)}`:''}</p><a class="btn btn-gold detail-link" href="property_detail.php?id=${encodeURIComponent(item.id)}">View Property Details</a></div></article>`;
+      return `<article class="property-card"><div class="property-img">${image}<span class="type-badge">${escapeHtml(label)}</span></div><div class="property-body"><span class="tag">FEATURED LISTING</span><h3>${escapeHtml(title)}</h3><p class="location">⌖ ${escapeHtml(item.location||'')}</p><p class="price">${money(item.selling_price)}${pricePer==null?'':`<span class="price-per">${money(pricePer)} per sqm</span>`}</p><p class="details">
+  Land area: ${area(item.land_area)}<br>
+  Building area: ${area(item.building_floor_area)}
+</p>
     }
     function render(){
       document.querySelector('#count').textContent=`${total} ${total===1?'property':'properties'} available`;
