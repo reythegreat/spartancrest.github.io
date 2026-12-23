@@ -209,68 +209,121 @@ sidebar.querySelectorAll('.nav-link').forEach(link => {
   </script>
   <script src="script.js"></script>
   <script>
+
 /* =================================
-   PROFESSIONAL UPDATES SLIDESHOW
+   PROFESSIONAL UPDATES API SLIDESHOW
 ================================= */
 
 (function () {
 
-  const updates = [
-    {
-      image: "images/professional-updates/update-01.jpg",
-      caption: "Professional Activity"
-    },
-    {
-      image: "images/professional-updates/update-02.jpg",
-      caption: "Property Inspection"
-    },
-    {
-      image: "images/professional-updates/update-03.jpg",
-      caption: "Professional Development"
-    }
-  ];
+  const API_URL =
+    "https://spartan-crest-property-api.berinoyer.workers.dev/api/professional-updates";
 
   const image = document.getElementById("updatesImage");
   const caption = document.getElementById("updatesCaption");
   const counter = document.getElementById("updatesCounter");
   const previous = document.getElementById("updatesPrev");
   const next = document.getElementById("updatesNext");
+  const status = document.getElementById("updatesStatus");
 
   if (!image || !caption || !counter || !previous || !next) {
     return;
   }
 
+  let updates = [];
   let currentIndex = 0;
-  let slideshow;
+  let slideshow = null;
 
   function showUpdate(index) {
 
+    if (!updates.length) return;
+
     currentIndex = (index + updates.length) % updates.length;
+
+    const item = updates[currentIndex];
 
     image.style.opacity = "0";
 
-    setTimeout(function () {
+    const newImage = new Image();
 
-      image.src = updates[currentIndex].image;
-      image.alt = updates[currentIndex].caption;
-
-      caption.textContent = updates[currentIndex].caption;
-
+    newImage.onload = function () {
+      image.src = item.image_path;
+      image.alt = item.caption || "SPARTAN CREST professional activity";
+      caption.textContent = item.caption || "Professional Activity";
       counter.textContent =
         `${currentIndex + 1} / ${updates.length}`;
 
       image.style.opacity = "1";
+    };
 
-    }, 180);
+    newImage.onerror = function () {
+      caption.textContent = "Unable to load this photo.";
+      image.style.opacity = "1";
+    };
 
+    newImage.src = item.image_path;
+
+    previous.disabled = updates.length < 2;
+    next.disabled = updates.length < 2;
   }
 
   function startSlideshow() {
+
     clearInterval(slideshow);
 
-    slideshow = setInterval(function () {
-      showUpdate(currentIndex + 1);
-    }, 3000);
+    if (updates.length > 1) {
+      slideshow = setInterval(function () {
+        showUpdate(currentIndex + 1);
+      }, 3000);
+    }
+  }
+
+  async function loadProfessionalUpdates() {
+
+    try {
+
+      status.textContent = "Loading professional updates...";
+
+      const response = await fetch(API_URL);
+
+      if (!response.ok) {
+        throw new Error("Unable to retrieve professional updates.");
+      }
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(result.message || "Gallery loading failed.");
+      }
+
+      updates = (result.data || []).filter(
+        item => item.image_path
+      );
+
+      if (!updates.length) {
+
+        caption.textContent = "No professional updates available yet.";
+        counter.textContent = "0 / 0";
+        status.textContent = "";
+
+        previous.disabled = true;
+        next.disabled = true;
+
+        return;
+      }
+
+      status.textContent = "";
+
+      showUpdate(0);
+      startSlideshow();
+
+    } catch (error) {
+
+      caption.textContent = "Professional updates are temporarily unavailable.";
+      counter.textContent = "0 / 0";
+      status.textContent = error.message;
+
+    }
   }
 
   previous.addEventListener("click", function () {
@@ -283,10 +336,10 @@ sidebar.querySelectorAll('.nav-link').forEach(link => {
     startSlideshow();
   });
 
-  showUpdate(0);
-  startSlideshow();
+  loadProfessionalUpdates();
 
 })();
+
 </script>
 </body>
 </html>
