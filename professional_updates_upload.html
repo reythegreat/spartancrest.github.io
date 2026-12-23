@@ -1,1 +1,1004 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+
+  <title>Professional Updates | SPARTAN CREST Realty and Appraisal</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .updates-admin {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 45px 24px 80px;
+    }
+
+    .updates-hero {
+      background: linear-gradient(135deg, #3A0E16, #641A27);
+      color: #fff;
+      padding: 38px;
+      border-radius: 14px;
+      margin-bottom: 30px;
+    }
+
+    .updates-hero h1 {
+      font-family: "Playfair Display", serif;
+      margin: 0 0 12px;
+      font-size: clamp(27px, 4vw, 40px);
+    }
+
+    .updates-hero p {
+      margin: 0;
+      line-height: 1.7;
+      color: #f3ebdd;
+    }
+
+    .admin-panel {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.06);
+    }
+
+    .admin-panel h2 {
+      font-family: "Playfair Display", serif;
+      color: #641A27;
+      margin-top: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      margin: 18px 0 8px;
+      color: #333;
+    }
+
+    .admin-input,
+    .admin-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font: inherit;
+      box-sizing: border-box;
+      background: #fff;
+    }
+
+    .admin-textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .admin-input:focus,
+    .admin-textarea:focus {
+      outline: 2px solid #D6A72C;
+      border-color: #D6A72C;
+    }
+
+    .upload-dropzone {
+      border: 2px dashed #D6A72C;
+      border-radius: 10px;
+      padding: 35px 20px;
+      text-align: center;
+      background: #faf7f0;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .upload-dropzone:hover {
+      background: #f3ebdd;
+    }
+
+    .upload-dropzone strong {
+      color: #641A27;
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .upload-dropzone p {
+      margin: 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .preview-grid,
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .photo-card {
+      border: 1px solid #e6e0d7;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #eee;
+    }
+
+    .photo-card-body {
+      padding: 14px;
+    }
+
+    .photo-card-body input,
+    .photo-card-body textarea {
+      margin-bottom: 10px;
+    }
+
+    .photo-name {
+      font-size: 12px;
+      color: #777;
+      overflow-wrap: anywhere;
+      margin-bottom: 10px;
+    }
+
+    .admin-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .btn-gold {
+      background: #D6A72C;
+      color: #11100F;
+    }
+
+    .btn-gold:hover {
+      background: #b88b1e;
+    }
+
+    .btn-maroon {
+      background: #641A27;
+      color: #fff;
+    }
+
+    .btn-maroon:hover {
+      background: #3A0E16;
+    }
+
+    .btn-danger {
+      background: #a52a2a;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #7c1d1d;
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .status-message {
+      padding: 13px 15px;
+      border-radius: 7px;
+      margin-top: 18px;
+      display: none;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .status-success {
+      display: block;
+      background: #e8f5e9;
+      color: #21632a;
+    }
+
+    .status-error {
+      display: block;
+      background: #ffebee;
+      color: #a52222;
+    }
+
+    .status-info {
+      display: block;
+      background: #fff5dc;
+      color: #70520b;
+    }
+
+    .progress-wrap {
+      height: 9px;
+      background: #eee;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: #D6A72C;
+      transition: width .2s;
+    }
+
+    .gallery-empty {
+      padding: 35px;
+      text-align: center;
+      color: #777;
+      background: #faf7f0;
+      border-radius: 8px;
+    }
+
+    .gallery-meta {
+      color: #777;
+      font-size: 12px;
+      margin: 0 0 12px;
+    }
+
+    .admin-panel hr {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 25px 0;
+    }
+
+    @media (max-width: 600px) {
+      .updates-admin {
+        padding: 25px 15px 50px;
+      }
+
+      .updates-hero {
+        padding: 26px 20px;
+      }
+
+      .admin-panel {
+        padding: 19px;
+      }
+
+      .admin-actions .admin-btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="updates-admin">
+
+    <section class="updates-hero">
+      <h1>Professional Updates</h1>
+      <p>
+        Manage and publish your latest professional activities,
+        appraisal work, property inspections, field updates,
+        and achievements for SPARTAN CREST clients.
+      </p>
+    </section>
+
+    <!-- UPLOAD SECTION -->
+
+    <section class="admin-panel">
+
+      <h2>Upload New Photos</h2>
+
+      <label class="field-label" for="photoToken">
+        Photo Upload Authorization
+      </label>
+
+      <input
+        type="password"
+        id="photoToken"
+        class="admin-input"
+        placeholder="Enter your PHOTO_TOKEN"
+        autocomplete="off"
+      >
+
+      <small>
+        Your authorization token is used for this session only
+        and is not saved by this page.
+      </small>
+
+      <label class="field-label">Select Professional Photos</label>
+
+      <label class="upload-dropzone" for="photoFiles">
+        <strong>Click here to select photos</strong>
+        <p>JPEG, PNG, or WebP · Maximum 5 photos · 5 MB each</p>
+      </label>
+
+      <input
+        type="file"
+        id="photoFiles"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+        hidden
+      >
+
+      <div id="previewGrid" class="preview-grid"></div>
+
+      <div class="admin-actions">
+        <button
+          type="button"
+          class="admin-btn btn-gold"
+          id="uploadBtn"
+          disabled
+        >
+          Upload All Photos
+        </button>
+
+        <button
+          type="button"
+          class="admin-btn btn-maroon"
+          id="clearBtn"
+        >
+          Clear Selection
+        </button>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div
+        id="uploadStatus"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </section>
+
+    <!-- GALLERY MANAGEMENT -->
+
+    <section class="admin-panel">
+
+      <h2>Manage Uploaded Photos</h2>
+
+      <p>
+        View your published professional updates, edit captions,
+        change display order, or remove gallery entries.
+      </p>
+
+      <button
+        type="button"
+        class="admin-btn btn-maroon"
+        id="refreshBtn"
+      >
+        Refresh Gallery
+      </button>
+
+      <div id="galleryStatus" class="status-message"></div>
+
+      <div id="galleryGrid" class="gallery-grid">
+        <div class="gallery-empty">Loading gallery...</div>
+      </div>
+
+    </section>
+
+    <p style="text-align:center;color:#777;font-size:12px;">
+      © SPARTAN CREST Realty and Appraisal
+    </p>
+
+  </main>
+
+  <script>
+    // ======================================
+    // CONFIGURATION
+    // ======================================
+
+    const API_URL =
+      "https://spartan-crest-property-api.berinoyer.workers.dev";
+
+    const MAX_FILES = 5;
+    const MAX_SIZE = 5 * 1024 * 1024;
+
+    const photoFiles = document.getElementById("photoFiles");
+    const previewGrid = document.getElementById("previewGrid");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const photoToken = document.getElementById("photoToken");
+
+    const uploadStatus = document.getElementById("uploadStatus");
+    const galleryStatus = document.getElementById("galleryStatus");
+    const galleryGrid = document.getElementById("galleryGrid");
+
+    let selectedPhotos = [];
+
+    // ======================================
+    // STATUS MESSAGE
+    // ======================================
+
+    function showStatus(element, message, type) {
+      element.textContent = message;
+      element.className = "status-message status-" + type;
+    }
+
+    function clearStatus(element) {
+      element.textContent = "";
+      element.className = "status-message";
+    }
+
+    // ======================================
+    // AUTHORIZATION
+    // ======================================
+
+    function getToken() {
+      return photoToken.value.trim();
+    }
+
+    function getAuthHeaders() {
+      return {
+        "Authorization": `Bearer ${getToken()}`
+      };
+    }
+
+    // ======================================
+    // PHOTO SELECTION
+    // ======================================
+
+    photoFiles.addEventListener("change", () => {
+      const incoming = Array.from(photoFiles.files);
+
+      if (selectedPhotos.length + incoming.length > MAX_FILES) {
+        showStatus(
+          uploadStatus,
+          "You can select a maximum of 5 photos in total.",
+          "error"
+        );
+        photoFiles.value = "";
+        return;
+      }
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      for (const file of incoming) {
+        if (!allowedTypes.includes(file.type)) {
+          showStatus(
+            uploadStatus,
+            `${file.name}: Unsupported image format.`,
+            "error"
+          );
+          continue;
+        }
+
+        if (file.size === 0 || file.size > MAX_SIZE) {
+          showStatus(
+            uploadStatus,
+            `${file.name}: Image must be between 1 byte and 5 MB.`,
+            "error"
+          );
+          continue;
+        }
+
+        selectedPhotos.push({
+          file,
+          caption: ""
+        });
+      }
+
+      photoFiles.value = "";
+
+      renderPreviews();
+    });
+
+    // ======================================
+    // PREVIEW SELECTED PHOTOS
+    // ======================================
+
+    function renderPreviews() {
+      previewGrid.innerHTML = "";
+
+      selectedPhotos.forEach((photo, index) => {
+        const card = document.createElement("div");
+        card.className = "photo-card";
+
+        const image = document.createElement("img");
+        const objectUrl = URL.createObjectURL(photo.file);
+
+        image.src = objectUrl;
+        image.alt = "Selected professional update";
+
+        image.onload = () => URL.revokeObjectURL(objectUrl);
+
+        const body = document.createElement("div");
+        body.className = "photo-card-body";
+
+        const name = document.createElement("div");
+        name.className = "photo-name";
+        name.textContent = photo.file.name;
+
+        const caption = document.createElement("textarea");
+        caption.className = "admin-textarea";
+        caption.placeholder = "Enter photo caption...";
+        caption.value = photo.caption;
+
+        caption.addEventListener("input", () => {
+          photo.caption = caption.value;
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "admin-btn btn-danger btn-small";
+        remove.textContent = "Remove Photo";
+
+        remove.addEventListener("click", () => {
+          selectedPhotos.splice(index, 1);
+          renderPreviews();
+        });
+
+        body.appendChild(name);
+        body.appendChild(caption);
+        body.appendChild(remove);
+
+        card.appendChild(image);
+        card.appendChild(body);
+
+        previewGrid.appendChild(card);
+      });
+
+      uploadBtn.disabled = selectedPhotos.length === 0;
+    }
+
+    // ======================================
+    // CLEAR SELECTION
+    // ======================================
+
+    clearBtn.addEventListener("click", () => {
+      selectedPhotos = [];
+      renderPreviews();
+      clearStatus(uploadStatus);
+    });
+
+    // ======================================
+    // UPLOAD WITH PROGRESS
+    // ======================================
+
+    function uploadWithProgress(formData) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+
+        xhr.open(
+          "POST",
+          `${API_URL}/api/professional-updates`
+        );
+
+        xhr.setRequestHeader(
+          "Authorization",
+          `Bearer ${getToken()}`
+        );
+
+        xhr.upload.addEventListener("progress", event => {
+          if (event.lengthComputable) {
+            const percent = Math.round(
+              event.loaded / event.total * 100
+            );
+
+            document.getElementById("progressBar").style.width =
+              percent + "%";
+          }
+        });
+
+        xhr.onload = () => {
+          let payload;
+
+          try {
+            payload = JSON.parse(xhr.responseText);
+          } catch {
+            reject(new Error("Invalid server response."));
+            return;
+          }
+
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(payload);
+          } else {
+            reject(
+              new Error(
+                payload.message || "Upload failed."
+              )
+            );
+          }
+        };
+
+        xhr.onerror = () => {
+          reject(new Error("Network error during upload."));
+        };
+
+        xhr.send(formData);
+      });
+    }
+
+    uploadBtn.addEventListener("click", async () => {
+      if (!getToken()) {
+        showStatus(
+          uploadStatus,
+          "Please enter your PHOTO_TOKEN first.",
+          "error"
+        );
+        return;
+      }
+
+      if (!selectedPhotos.length) {
+        showStatus(
+          uploadStatus,
+          "Please select at least one photo.",
+          "error"
+        );
+        return;
+      }
+
+      const formData = new FormData();
+
+      formData.append(
+        "captions",
+        JSON.stringify(
+          selectedPhotos.map(photo => photo.caption)
+        )
+      );
+
+      selectedPhotos.forEach(photo => {
+        formData.append(
+          "images",
+          photo.file,
+          photo.file.name
+        );
+      });
+
+      uploadBtn.disabled = true;
+      clearBtn.disabled = true;
+
+      document.getElementById("progressWrap").style.display =
+        "block";
+
+      document.getElementById("progressBar").style.width = "0%";
+
+      showStatus(
+        uploadStatus,
+        "Uploading your professional photos...",
+        "info"
+      );
+
+      try {
+        const result = await uploadWithProgress(formData);
+
+        const uploadedCount = result.uploaded?.length || 0;
+        const failed = result.failed || [];
+
+        if (uploadedCount > 0) {
+          selectedPhotos = [];
+          renderPreviews();
+        }
+
+        let message = result.message || "Upload completed.";
+
+        if (failed.length) {
+          message += " Failed: " +
+            failed.map(item =>
+              `${item.filename}: ${item.message}`
+            ).join(" | ");
+        }
+
+        showStatus(
+          uploadStatus,
+          message,
+          uploadedCount > 0 ? "success" : "error"
+        );
+
+        await loadGallery();
+
+      } catch (error) {
+        showStatus(
+          uploadStatus,
+          error.message,
+          "error"
+        );
+
+      } finally {
+        uploadBtn.disabled = selectedPhotos.length === 0;
+        clearBtn.disabled = false;
+
+        document.getElementById("progressWrap").style.display =
+          "none";
+      }
+    });
+
+    // ======================================
+    // LOAD EXISTING GALLERY
+    // ======================================
+
+    async function loadGallery() {
+      galleryGrid.innerHTML =
+        '<div class="gallery-empty">Loading gallery...</div>';
+
+      clearStatus(galleryStatus);
+
+      try {
+        const response = await fetch(
+          `${API_URL}/api/professional-updates`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Unable to load gallery."
+          );
+        }
+
+        renderGallery(result.data || []);
+
+      } catch (error) {
+        galleryGrid.innerHTML = "";
+
+        showStatus(
+          galleryStatus,
+          error.message,
+          "error"
+        );
+      }
+    }
+
+    // ======================================
+    // RENDER EXISTING PHOTOS
+    // ======================================
+
+    function renderGallery(items) {
+      galleryGrid.innerHTML = "";
+
+      if (!items.length) {
+        galleryGrid.innerHTML =
+          '<div class="gallery-empty">No professional updates uploaded yet.</div>';
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "photo-card";
+
+        const image = document.createElement("img");
+        image.src = item.image_path;
+        image.alt = item.caption || "Professional update";
+        image.loading = "lazy";
+
+        image.onerror = () => {
+          image.alt = "Image unavailable";
+        };
+
+        const body = document.createElement("div");
+        body.className = "photo-card-body";
+
+        const meta = document.createElement("p");
+        meta.className = "gallery-meta";
+        meta.textContent =
+          `Photo ID: ${item.id} · Order: ${item.sort_order}`;
+
+        const captionLabel = document.createElement("label");
+        captionLabel.className = "field-label";
+        captionLabel.textContent = "Caption";
+
+        const caption = document.createElement("textarea");
+        caption.className = "admin-textarea";
+        caption.value = item.caption || "";
+
+        const orderLabel = document.createElement("label");
+        orderLabel.className = "field-label";
+        orderLabel.textContent = "Display order";
+
+        const order = document.createElement("input");
+        order.type = "number";
+        order.min = "0";
+        order.className = "admin-input";
+        order.value = item.sort_order ?? 0;
+
+        const actions = document.createElement("div");
+        actions.className = "admin-actions";
+
+        const save = document.createElement("button");
+        save.type = "button";
+        save.className = "admin-btn btn-gold btn-small";
+        save.textContent = "Save Changes";
+
+        save.addEventListener("click", async () => {
+          await updatePhoto(
+            item.id,
+            caption.value,
+            order.value,
+            save
+          );
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "admin-btn btn-danger btn-small";
+        remove.textContent = "Delete";
+
+        remove.addEventListener("click", async () => {
+          await deletePhoto(item.id, remove);
+        });
+
+        actions.appendChild(save);
+        actions.appendChild(remove);
+
+        body.appendChild(meta);
+        body.appendChild(captionLabel);
+        body.appendChild(caption);
+        body.appendChild(orderLabel);
+        body.appendChild(order);
+        body.appendChild(actions);
+
+        card.appendChild(image);
+        card.appendChild(body);
+
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    // ======================================
+    // UPDATE PHOTO
+    // ======================================
+
+    async function updatePhoto(id, caption, sortOrder, button) {
+      if (!getToken()) {
+        showStatus(
+          galleryStatus,
+          "Enter your PHOTO_TOKEN before editing.",
+          "error"
+        );
+        return;
+      }
+
+      if (
+        sortOrder.trim() === "" ||
+        !Number.isInteger(Number(sortOrder)) ||
+        Number(sortOrder) < 0
+      ) {
+        showStatus(
+          galleryStatus,
+          "Display order must be a non-negative whole number.",
+          "error"
+        );
+        return;
+      }
+
+      button.disabled = true;
+
+      try {
+        const response = await fetch(
+          `${API_URL}/api/professional-updates?id=${id}`,
+          {
+            method: "PUT",
+            headers: {
+              ...getAuthHeaders(),
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              caption,
+              sort_order: Number(sortOrder)
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Unable to update photo."
+          );
+        }
+
+        showStatus(
+          galleryStatus,
+          "Photo updated successfully.",
+          "success"
+        );
+
+        await loadGallery();
+
+      } catch (error) {
+        showStatus(
+          galleryStatus,
+          error.message,
+          "error"
+        );
+
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    // ======================================
+    // DELETE PHOTO
+    // ======================================
+
+    async function deletePhoto(id, button) {
+      if (!getToken()) {
+        showStatus(
+          galleryStatus,
+          "Enter your PHOTO_TOKEN before deleting.",
+          "error"
+        );
+        return;
+      }
+
+      if (!confirm(
+        "Are you sure you want to remove this photo from the gallery?"
+      )) {
+        return;
+      }
+
+      button.disabled = true;
+
+      try {
+        const response = await fetch(
+          `${API_URL}/api/professional-updates?id=${id}`,
+          {
+            method: "DELETE",
+            headers: getAuthHeaders()
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Unable to delete photo."
+          );
+        }
+
+        showStatus(
+          galleryStatus,
+          "Photo removed from the gallery successfully.",
+          "success"
+        );
+
+        await loadGallery();
+
+      } catch (error) {
+        showStatus(
+          galleryStatus,
+          error.message,
+          "error"
+        );
+
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    // ======================================
+    // REFRESH GALLERY
+    // ======================================
+
+    document.getElementById("refreshBtn")
+      .addEventListener("click", loadGallery);
+
+    // ======================================
+    // INITIAL LOAD
+    // ======================================
+
+    loadGallery();
+
+  </script>
+
+</body>
+</html>
+
