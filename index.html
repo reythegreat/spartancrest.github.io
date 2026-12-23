@@ -144,7 +144,211 @@
     </footer>
   </main>
 <script>
-    const API='api.php', PAGE_SIZE=9;
+    (function () {
+
+  const API = "https://spartan-crest-property-api.berinoyer.workers.dev/api/listings";
+
+  const track = document.getElementById("propertyTrack");
+  const count = document.getElementById("count");
+  const previous = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const pageLabel = document.getElementById("pageLabel");
+
+  if (!track || !count || !previous || !next || !pageLabel) return;
+
+  let properties = [];
+  let currentIndex = 0;
+  let visibleCards = 4;
+
+  function updateVisibleCards() {
+    if (window.innerWidth <= 550) {
+      visibleCards = 1;
+    } else if (window.innerWidth <= 900) {
+      visibleCards = 2;
+    } else {
+      visibleCards = 4;
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
+  }
+
+  function money(value) {
+    return new Intl.NumberFormat("en-PH", {
+      style: "currency",
+      currency: "PHP",
+      maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+  }
+
+  function area(value) {
+    return value == null
+      ? "—"
+      : Number(value).toLocaleString("en-PH") + " sqm";
+  }
+
+  function renderCard(item) {
+
+    const title = item.property_title || "Untitled Property";
+
+    const type = (item.property_type || "Property")
+      .replace(/\b\w/g, char => char.toUpperCase());
+
+    const image = item.image_path
+      ? `<img src="${escapeHtml(item.image_path)}"
+           alt="${escapeHtml(item.alt_text || title)}"
+           loading="lazy"
+           decoding="async">`
+      : `<div class="no-photo">Property photo coming soon</div>`;
+
+    const pricePer = item.price_per_sqm ??
+      (Number(item.land_area) > 0
+        ? Number(item.selling_price) / Number(item.land_area)
+        : null);
+
+    return `
+      <article class="property-card">
+
+        <div class="property-img">
+          ${image}
+          <span class="type-badge">${escapeHtml(type)}</span>
+        </div>
+
+        <div class="property-body">
+
+          <span class="tag">AVAILABLE</span>
+
+          <h3>${escapeHtml(title)}</h3>
+
+          <p class="location">
+            ⌖ ${escapeHtml(item.location || "")}
+          </p>
+
+          <p class="price">
+            ${money(item.selling_price)}
+            ${pricePer == null ? "" :
+              `<span class="price-per">${money(pricePer)} per sqm</span>`}
+          </p>
+
+          <p class="details">
+            Land area: ${area(item.land_area)}<br>
+            Building area: ${area(item.building_floor_area)}
+          </p>
+
+          <a class="btn btn-gold detail-link"
+             href="property_details.html?id=${encodeURIComponent(item.id)}">
+             View Property Details
+          </a>
+
+        </div>
+      </article>
+    `;
+  }
+
+  function updateCarousel() {
+
+    updateVisibleCards();
+
+    const cards = track.querySelectorAll(".property-card");
+
+    if (!cards.length) return;
+
+    const gap = 22;
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const maxIndex = Math.max(0, properties.length - visibleCards);
+
+    currentIndex = Math.min(currentIndex, maxIndex);
+
+    track.style.transform =
+      `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+
+    previous.disabled = currentIndex === 0;
+    next.disabled = currentIndex >= maxIndex;
+
+    pageLabel.textContent =
+      `${currentIndex + 1} / ${Math.max(1, maxIndex + 1)}`;
+  }
+
+  async function loadProperties() {
+
+    count.textContent = "Loading available properties...";
+
+    try {
+
+      const response = await fetch(API);
+
+      if (!response.ok) {
+        throw new Error("Unable to connect to the property database.");
+      }
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(result.message || "Property loading failed.");
+      }
+
+      properties = (result.data?.items || [])
+        .filter(item => String(item.status || "").toLowerCase() === "available");
+
+      currentIndex = 0;
+
+      count.textContent =
+        `${properties.length} available ${properties.length === 1 ? "property" : "properties"}`;
+
+      if (!properties.length) {
+        track.innerHTML =
+          '<p class="no-results">No available properties at the moment.</p>';
+
+        previous.disabled = true;
+        next.disabled = true;
+        pageLabel.textContent = "0 / 0";
+        return;
+      }
+
+      track.innerHTML = properties.map(renderCard).join("");
+
+      requestAnimationFrame(updateCarousel);
+
+    } catch (error) {
+
+      count.textContent = "Properties temporarily unavailable";
+
+      track.innerHTML =
+        `<p class="browser-error">${escapeHtml(error.message)}</p>`;
+
+      previous.disabled = true;
+      next.disabled = true;
+    }
+  }
+
+  previous.addEventListener("click", function () {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateCarousel();
+    }
+  });
+
+  next.addEventListener("click", function () {
+    const maxIndex = Math.max(0, properties.length - visibleCards);
+
+    if (currentIndex < maxIndex) {
+      currentIndex++;
+      updateCarousel();
+    }
+  });
+
+  window.addEventListener("resize", updateCarousel);
+
+  loadProperties();
+
+})();
     const form=document.querySelector('#filters'), grid=document.querySelector('#propertyGrid');
     let page=0, total=0, listings=[];
     const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
