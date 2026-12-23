@@ -1154,5 +1154,100 @@ body.sidebar-collapsed main {
     font-size: 12px;
   }
 }
+/* =================================
+   SPARTAN CREST PROPERTY CAROUSEL
+================================= */
 
+.listing-section {
+  padding: 75px 30px;
+}
+
+.property-carousel {
+  width: 100%;
+  max-width: 1400px;
+  margin: 30px auto;
+  overflow: hidden;
+}
+
+.listing-section .property-grid {
+  width: 100%;
+  overflow: hidden;
+}
+
+.property-track {
+  display: flex;
+  gap: 22px;
+  transition: transform 550ms ease-in-out;
+  will-change: transform;
+}
+
+.property-track .property-card {
+  flex: 0 0 calc((100% - 66px) / 4);
+  min-width: 0;
+}
+
+.property-track .property-img {
+  height: 190px;
+  overflow: hidden;
+}
+
+.property-track .property-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.property-track .property-body {
+  height: auto;
+}
+
+.listing-section .browser-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin: 30px auto;
+}
+
+.listing-section .browser-pager button {
+  background: var(--maroon);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.listing-section .browser-pager button:hover:not(:disabled) {
+  background: var(--maroon-dark);
+}
+
+.listing-section .browser-pager button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+#pageLabel {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .property-track .property-card {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+@media (max-width: 550px) {
+  .property-track .property-card {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-track {
+    transition: none;
+  }
+}
 }
