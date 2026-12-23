@@ -195,62 +195,53 @@
   }
 
   function renderCard(item) {
+  const title = item.property_title || 'Untitled property';
 
-    const title = item.property_title || "Untitled Property";
+  const label = (item.property_type || 'Property')
+    .replace(/\b\w/g, char => char.toUpperCase());
 
-    const type = (item.property_type || "Property")
-      .replace(/\b\w/g, char => char.toUpperCase());
+  const image = item.image_path
+    ? `<img src="${escapeHtml(item.image_path)}"
+         alt="${escapeHtml(item.alt_text || title)}"
+         loading="lazy">`
+    : `<div class="no-photo">Property photo coming soon</div>`;
 
-    const image = item.image_path
-      ? `<img src="${escapeHtml(item.image_path)}"
-           alt="${escapeHtml(item.alt_text || title)}"
-           loading="lazy"
-           decoding="async">`
-      : `<div class="no-photo">Property photo coming soon</div>`;
+  const pricePer = item.price_per_sqm == null && Number(item.land_area) > 0
+    ? Number(item.selling_price) / Number(item.land_area)
+    : item.price_per_sqm;
 
-    const pricePer = item.price_per_sqm ??
-      (Number(item.land_area) > 0
-        ? Number(item.selling_price) / Number(item.land_area)
-        : null);
+  return `
+    <article class="property-card">
+      <div class="property-img">
+        ${image}
+        <span class="type-badge">${escapeHtml(label)}</span>
+      </div>
 
-    return `
-      <article class="property-card">
+      <div class="property-body">
+        <span class="tag">AVAILABLE</span>
+        <h3>${escapeHtml(title)}</h3>
 
-        <div class="property-img">
-          ${image}
-          <span class="type-badge">${escapeHtml(type)}</span>
-        </div>
+        <p class="location">⌖ ${escapeHtml(item.location || '')}</p>
 
-        <div class="property-body">
+        <p class="price">
+          ${money(item.selling_price)}
+          ${pricePer == null ? '' :
+            `<span class="price-per">${money(pricePer)} per sqm</span>`}
+        </p>
 
-          <span class="tag">AVAILABLE</span>
+        <p class="details">
+          Land area: ${area(item.land_area)}<br>
+          Building area: ${area(item.building_floor_area)}
+        </p>
 
-          <h3>${escapeHtml(title)}</h3>
-
-          <p class="location">
-            ⌖ ${escapeHtml(item.location || "")}
-          </p>
-
-          <p class="price">
-            ${money(item.selling_price)}
-            ${pricePer == null ? "" :
-              `<span class="price-per">${money(pricePer)} per sqm</span>`}
-          </p>
-
-          <p class="details">
-            Land area: ${area(item.land_area)}<br>
-            Building area: ${area(item.building_floor_area)}
-          </p>
-
-          <a class="btn btn-gold detail-link"
-             href="property_details.html?id=${encodeURIComponent(item.id)}">
-             View Property Details
-          </a>
-
-        </div>
-      </article>
-    `;
-  }
+        <a class="btn btn-gold detail-link"
+           href="property_details.html?id=${encodeURIComponent(item.id)}">
+          View Property Details
+        </a>
+      </div>
+    </article>
+  `;
+}
 
   function updateCarousel() {
 
