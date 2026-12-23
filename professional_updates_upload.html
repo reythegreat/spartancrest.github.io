@@ -778,6 +778,9 @@
         image.src = item.image_path;
         image.alt = item.caption || "Professional update";
         image.loading = "lazy";
+        image.decoding = "async";
+        image.width = 440;
+        image.height = 190;
 
         image.onerror = () => {
           image.alt = "Image unavailable";
