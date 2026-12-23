@@ -591,6 +591,98 @@ if (method === "GET" && path === "/api/professional-updates") {
     data: result.results || []
   });
 }
+        
+// UPDATE PROFESSIONAL UPDATE
+if (method === "PUT" && path === "/api/professional-updates") {
+
+  const token = request.headers.get("Authorization") || "";
+
+  if (!env.PHOTO_TOKEN || token !== `Bearer ${env.PHOTO_TOKEN}`) {
+    return response(request, {
+      success: false,
+      message: "Unauthorized."
+    }, 401);
+  }
+
+  const id = Number(url.searchParams.get("id"));
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return response(request, {
+      success: false,
+      message: "A valid photo ID is required."
+    }, 400);
+  }
+
+  const data = await request.json();
+
+  const caption = String(data.caption ?? "");
+  const sortOrder = Number(data.sort_order);
+
+  if (!Number.isInteger(sortOrder) || sortOrder < 0) {
+    return response(request, {
+      success: false,
+      message: "Invalid display order."
+    }, 400);
+  }
+
+  const result = await env.DB.prepare(
+    `UPDATE professional_updates
+     SET caption = ?, sort_order = ?
+     WHERE id = ?`
+  ).bind(caption, sortOrder, id).run();
+
+  if (!result.meta.changes) {
+    return response(request, {
+      success: false,
+      message: "Photo not found."
+    }, 404);
+  }
+
+  return response(request, {
+    success: true,
+    message: "Professional update successfully updated."
+  });
+}
+
+
+// DELETE PROFESSIONAL UPDATE
+if (method === "DELETE" && path === "/api/professional-updates") {
+
+  const token = request.headers.get("Authorization") || "";
+
+  if (!env.PHOTO_TOKEN || token !== `Bearer ${env.PHOTO_TOKEN}`) {
+    return response(request, {
+      success: false,
+      message: "Unauthorized."
+    }, 401);
+  }
+
+  const id = Number(url.searchParams.get("id"));
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return response(request, {
+      success: false,
+      message: "A valid photo ID is required."
+    }, 400);
+  }
+
+  const result = await env.DB.prepare(
+    "DELETE FROM professional_updates WHERE id = ?"
+  ).bind(id).run();
+
+  if (!result.meta.changes) {
+    return response(request, {
+      success: false,
+      message: "Photo not found."
+    }, 404);
+  }
+
+  return response(request, {
+    success: true,
+    message: "Professional update deleted successfully."
+  });
+}
+
       // Serve website files for non-API requests
       if (env.ASSETS) {
         return env.ASSETS.fetch(request);
