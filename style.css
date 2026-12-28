@@ -1250,4 +1250,43 @@ body.sidebar-collapsed main {
     transition: none;
   }
 }
+/* HOMEPAGE PROPERTY CAROUSEL FIX */
+
+.listing-section .property-grid {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  margin: 30px auto;
 }
+
+.listing-section .property-track {
+  display: flex;
+  gap: 22px;
+  transition: transform 550ms ease-in-out;
+  will-change: transform;
+}
+
+.listing-section .property-track .property-card {
+  flex: 0 0 calc((100% - 66px) / 4);
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .listing-section .property-track .property-card {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+@media (max-width: 550px) {
+  .listing-section .property-track .property-card {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-section .property-track {
+    transition: none;
+  }
+}
+}
+
