@@ -403,6 +403,7 @@
 
   menuBtn.setAttribute("aria-expanded", "false");
 
+  // Open and close sidebar using menu button
   menuBtn.addEventListener("click", function () {
 
     const isOpen = sidebar.classList.toggle("open");
@@ -418,24 +419,22 @@
 
   });
 
+  // Close sidebar after clicking any navigation link
   sidebar.querySelectorAll(".nav-link").forEach(link => {
 
     link.addEventListener("click", function () {
 
-      if (window.innerWidth <= 900) {
+      sidebar.classList.remove("open");
 
-        sidebar.classList.remove("open");
-
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.setAttribute("aria-label", "Open navigation");
-        menuBtn.textContent = "☰";
-
-      }
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open navigation");
+      menuBtn.textContent = "☰";
 
     });
 
   });
 
+  // Close sidebar when Escape is pressed
   document.addEventListener("keydown", function (event) {
 
     if (event.key === "Escape") {
