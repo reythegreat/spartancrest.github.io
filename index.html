@@ -143,15 +143,17 @@
       <small>© <span id="year"></span> SPARTAN CREST Realty and Appraisal. All rights reserved.</small>
     </footer>
   </main>
+
 <script>
-    
-/* =================================
-   SPARTAN CREST PROPERTY CAROUSEL
-================================= */
+
+/* =========================================
+   1. SPARTAN CREST PROPERTY CAROUSEL
+========================================= */
 
 (function () {
 
-  const API = "https://spartan-crest-property-api.berinoyer.workers.dev/api/listings?limit=100&offset=0";
+  const API =
+    "https://spartan-crest-property-api.berinoyer.workers.dev/api/listings?limit=100&offset=0";
 
   const track = document.getElementById("propertyTrack");
   const count = document.getElementById("count");
@@ -166,6 +168,7 @@
   let visibleCards = 4;
 
   function updateVisibleCards() {
+
     if (window.innerWidth <= 550) {
       visibleCards = 1;
     } else if (window.innerWidth <= 900) {
@@ -173,9 +176,11 @@
     } else {
       visibleCards = 4;
     }
+
   }
 
   function escapeHtml(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, char => ({
       "&": "&amp;",
       "<": "&lt;",
@@ -183,20 +188,25 @@
       '"': "&quot;",
       "'": "&#39;"
     }[char]));
+
   }
 
   function money(value) {
+
     return new Intl.NumberFormat("en-PH", {
       style: "currency",
       currency: "PHP",
       maximumFractionDigits: 0
     }).format(Number(value) || 0);
+
   }
 
   function area(value) {
+
     return value == null
       ? "—"
       : Number(value).toLocaleString("en-PH") + " sqm";
+
   }
 
   function renderCard(item) {
@@ -255,6 +265,7 @@
         </div>
       </article>
     `;
+
   }
 
   function updateCarousel() {
@@ -284,6 +295,7 @@
 
     pageLabel.textContent =
       `${currentIndex + 1} / ${maxIndex + 1}`;
+
   }
 
   async function loadProperties() {
@@ -304,10 +316,9 @@
         throw new Error(result.message || "Property loading failed.");
       }
 
-      properties = (result.data?.items || [])
-        .filter(item =>
-          String(item.status || "").toLowerCase() === "available"
-        );
+      properties = (result.data?.items || []).filter(item =>
+        String(item.status || "").toLowerCase() === "available"
+      );
 
       currentIndex = 0;
 
@@ -346,6 +357,7 @@
       console.error("Property carousel error:", error);
 
     }
+
   }
 
   previous.addEventListener("click", function () {
@@ -378,49 +390,241 @@
 })();
 
 
-/* =================================
-   SIDEBAR NAVIGATION
-================================= */
+/* =========================================
+   2. SIDEBAR OPEN AND CLOSE
+========================================= */
 
 (function () {
 
   const sidebar = document.getElementById("sidebar");
   const menuBtn = document.getElementById("menuBtn");
 
-  if (sidebar) {
+  if (!sidebar || !menuBtn) return;
 
-    sidebar.querySelectorAll(".nav-link").forEach(link => {
+  menuBtn.setAttribute("aria-expanded", "false");
 
-      link.addEventListener("click", function () {
+  menuBtn.addEventListener("click", function () {
 
-        if (window.innerWidth <= 900) {
+    const isOpen = sidebar.classList.toggle("open");
 
-          sidebar.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
 
-          if (menuBtn) {
-            menuBtn.setAttribute("aria-expanded", "false");
-          }
+    menuBtn.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
 
-        }
+    menuBtn.textContent = isOpen ? "✕" : "☰";
 
-      });
+  });
+
+  sidebar.querySelectorAll(".nav-link").forEach(link => {
+
+    link.addEventListener("click", function () {
+
+      if (window.innerWidth <= 900) {
+
+        sidebar.classList.remove("open");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation");
+        menuBtn.textContent = "☰";
+
+      }
 
     });
 
+  });
+
+  document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+      sidebar.classList.remove("open");
+
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open navigation");
+      menuBtn.textContent = "☰";
+
+    }
+
+  });
+
+})();
+
+
+/* =========================================
+   3. FOOTER YEAR
+========================================= */
+
+(function () {
+
+  const yearElement = document.getElementById("year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
   }
 
 })();
 
 
-/* =================================
-   FOOTER YEAR
-================================= */
+/* =========================================
+   4. PROFESSIONAL UPDATES SLIDESHOW
+========================================= */
 
-const yearElement = document.getElementById("year");
+(function () {
 
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
-</srcript>
+  const API_URL =
+    "https://spartan-crest-property-api.berinoyer.workers.dev/api/professional-updates";
+
+  const image = document.getElementById("updatesImage");
+  const caption = document.getElementById("updatesCaption");
+  const counter = document.getElementById("updatesCounter");
+  const previous = document.getElementById("updatesPrev");
+  const next = document.getElementById("updatesNext");
+  const status = document.getElementById("updatesStatus");
+
+  if (!image || !caption || !counter || !previous || !next) return;
+
+  let updates = [];
+  let currentIndex = 0;
+  let slideshow = null;
+
+  function showUpdate(index) {
+
+    if (!updates.length) return;
+
+    currentIndex =
+      (index + updates.length) % updates.length;
+
+    const item = updates[currentIndex];
+
+    caption.textContent = "Loading photo...";
+
+    const newImage = new Image();
+
+    newImage.onload = function () {
+
+      image.src = newImage.src;
+
+      image.alt =
+        item.caption || "SPARTAN CREST professional activity";
+
+      caption.textContent =
+        item.caption || "Professional Activity";
+
+      counter.textContent =
+        `${currentIndex + 1} / ${updates.length}`;
+
+    };
+
+    newImage.onerror = function () {
+
+      caption.textContent = "Unable to load this photo.";
+
+    };
+
+    newImage.src = item.image_path;
+
+    previous.disabled = updates.length < 2;
+    next.disabled = updates.length < 2;
+
+  }
+
+  function startSlideshow() {
+
+    clearInterval(slideshow);
+
+    if (updates.length > 1) {
+
+      slideshow = setInterval(function () {
+
+        showUpdate(currentIndex + 1);
+
+      }, 5000);
+
+    }
+
+  }
+
+  async function loadProfessionalUpdates() {
+
+    try {
+
+      status.textContent = "Loading professional updates...";
+
+      const response = await fetch(API_URL);
+
+      if (!response.ok) {
+        throw new Error("Unable to retrieve professional updates.");
+      }
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(result.message || "Gallery loading failed.");
+      }
+
+      updates = (result.data || []).filter(item =>
+        item.image_path
+      );
+
+      if (!updates.length) {
+
+        caption.textContent =
+          "No professional updates available yet.";
+
+        counter.textContent = "0 / 0";
+        status.textContent = "";
+
+        previous.disabled = true;
+        next.disabled = true;
+
+        return;
+      }
+
+      status.textContent = "";
+
+      showUpdate(0);
+
+      startSlideshow();
+
+    } catch (error) {
+
+      caption.textContent =
+        "Professional updates are temporarily unavailable.";
+
+      counter.textContent = "0 / 0";
+
+      status.textContent = error.message;
+
+      console.error("Professional updates error:", error);
+
+    }
+
+  }
+
+  previous.addEventListener("click", function () {
+
+    showUpdate(currentIndex - 1);
+    startSlideshow();
+
+  });
+
+  next.addEventListener("click", function () {
+
+    showUpdate(currentIndex + 1);
+    startSlideshow();
+
+  });
+
+  loadProfessionalUpdates();
+
+})();
+
+</script>
+</body>
+</html>
+
 </body>
 </html>
