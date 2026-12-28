@@ -144,9 +144,14 @@
     </footer>
   </main>
 <script>
-    (function () {
+    
+/* =================================
+   SPARTAN CREST PROPERTY CAROUSEL
+================================= */
 
-  const API = "https://spartan-crest-property-api.berinoyer.workers.dev/api/listings";
+(function () {
+
+  const API = "https://spartan-crest-property-api.berinoyer.workers.dev/api/listings?limit=100&offset=0";
 
   const track = document.getElementById("propertyTrack");
   const count = document.getElementById("count");
@@ -195,53 +200,62 @@
   }
 
   function renderCard(item) {
-  const title = item.property_title || 'Untitled property';
 
-  const label = (item.property_type || 'Property')
-    .replace(/\b\w/g, char => char.toUpperCase());
+    const title = item.property_title || "Untitled Property";
 
-  const image = item.image_path
-    ? `<img src="${escapeHtml(item.image_path)}"
-         alt="${escapeHtml(item.alt_text || title)}"
-         loading="lazy">`
-    : `<div class="no-photo">Property photo coming soon</div>`;
+    const label = (item.property_type || "Property")
+      .replace(/\b\w/g, char => char.toUpperCase());
 
-  const pricePer = item.price_per_sqm == null && Number(item.land_area) > 0
-    ? Number(item.selling_price) / Number(item.land_area)
-    : item.price_per_sqm;
+    const image = item.image_path
+      ? `<img src="${escapeHtml(item.image_path)}"
+           alt="${escapeHtml(item.alt_text || title)}"
+           loading="lazy"
+           decoding="async">`
+      : `<div class="no-photo">Property photo coming soon</div>`;
 
-  return `
-    <article class="property-card">
-      <div class="property-img">
-        ${image}
-        <span class="type-badge">${escapeHtml(label)}</span>
-      </div>
+    const pricePer = item.price_per_sqm == null &&
+      Number(item.land_area) > 0
+      ? Number(item.selling_price) / Number(item.land_area)
+      : item.price_per_sqm;
 
-      <div class="property-body">
-        <span class="tag">AVAILABLE</span>
-        <h3>${escapeHtml(title)}</h3>
+    return `
+      <article class="property-card">
 
-        <p class="location">⌖ ${escapeHtml(item.location || '')}</p>
+        <div class="property-img">
+          ${image}
+          <span class="type-badge">${escapeHtml(label)}</span>
+        </div>
 
-        <p class="price">
-          ${money(item.selling_price)}
-          ${pricePer == null ? '' :
-            `<span class="price-per">${money(pricePer)} per sqm</span>`}
-        </p>
+        <div class="property-body">
 
-        <p class="details">
-          Land area: ${area(item.land_area)}<br>
-          Building area: ${area(item.building_floor_area)}
-        </p>
+          <span class="tag">AVAILABLE</span>
 
-        <a class="btn btn-gold detail-link"
-           href="property_details.html?id=${encodeURIComponent(item.id)}">
-          View Property Details
-        </a>
-      </div>
-    </article>
-  `;
-}
+          <h3>${escapeHtml(title)}</h3>
+
+          <p class="location">
+            ⌖ ${escapeHtml(item.location || "")}
+          </p>
+
+          <p class="price">
+            ${money(item.selling_price)}
+            ${pricePer == null ? "" :
+              `<span class="price-per">${money(pricePer)} per sqm</span>`}
+          </p>
+
+          <p class="details">
+            Land area: ${area(item.land_area)}<br>
+            Building area: ${area(item.building_floor_area)}
+          </p>
+
+          <a class="btn btn-gold detail-link"
+             href="property_details.html?id=${encodeURIComponent(item.id)}">
+            View Property Details
+          </a>
+
+        </div>
+      </article>
+    `;
+  }
 
   function updateCarousel() {
 
@@ -251,9 +265,14 @@
 
     if (!cards.length) return;
 
-    const gap = 22;
+    const gap = parseFloat(getComputedStyle(track).gap) || 22;
+
     const cardWidth = cards[0].getBoundingClientRect().width;
-    const maxIndex = Math.max(0, properties.length - visibleCards);
+
+    const maxIndex = Math.max(
+      0,
+      properties.length - visibleCards
+    );
 
     currentIndex = Math.min(currentIndex, maxIndex);
 
@@ -264,7 +283,7 @@
     next.disabled = currentIndex >= maxIndex;
 
     pageLabel.textContent =
-      `${currentIndex + 1} / ${Math.max(1, maxIndex + 1)}`;
+      `${currentIndex + 1} / ${maxIndex + 1}`;
   }
 
   async function loadProperties() {
@@ -286,20 +305,26 @@
       }
 
       properties = (result.data?.items || [])
-        .filter(item => String(item.status || "").toLowerCase() === "available");
+        .filter(item =>
+          String(item.status || "").toLowerCase() === "available"
+        );
 
       currentIndex = 0;
 
       count.textContent =
-        `${properties.length} available ${properties.length === 1 ? "property" : "properties"}`;
+        `${properties.length} available ${
+          properties.length === 1 ? "property" : "properties"
+        }`;
 
       if (!properties.length) {
+
         track.innerHTML =
           '<p class="no-results">No available properties at the moment.</p>';
 
         previous.disabled = true;
         next.disabled = true;
         pageLabel.textContent = "0 / 0";
+
         return;
       }
 
@@ -316,23 +341,34 @@
 
       previous.disabled = true;
       next.disabled = true;
+      pageLabel.textContent = "0 / 0";
+
+      console.error("Property carousel error:", error);
+
     }
   }
 
   previous.addEventListener("click", function () {
+
     if (currentIndex > 0) {
       currentIndex--;
       updateCarousel();
     }
+
   });
 
   next.addEventListener("click", function () {
-    const maxIndex = Math.max(0, properties.length - visibleCards);
+
+    const maxIndex = Math.max(
+      0,
+      properties.length - visibleCards
+    );
 
     if (currentIndex < maxIndex) {
       currentIndex++;
       updateCarousel();
     }
+
   });
 
   window.addEventListener("resize", updateCarousel);
@@ -340,197 +376,51 @@
   loadProperties();
 
 })();
-    const form=document.querySelector('#filters'), grid=document.querySelector('#propertyGrid');
-    let page=0, total=0, listings=[];
-    const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    const money=value=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:0}).format(Number(value)||0);
-    const area=value=>value==null?'—':`${new Intl.NumberFormat('en-PH',{maximumFractionDigits:0}).format(value)} sqm`;
-    function renderCard(item){
-      const title=item.property_title||'Untitled property';
-      const label=(item.property_type||'Property').replace(/\b\w/g,char=>char.toUpperCase());
-      const image=item.image_path?`<img src="${escapeHtml(item.image_path)}" alt="${escapeHtml(item.alt_text||title)}" loading="lazy">`:`<div class="no-photo">Property photo coming soon</div>`;
-      const pricePer=item.price_per_sqm==null&&Number(item.land_area)>0?Number(item.selling_price)/Number(item.land_area):item.price_per_sqm;
-      return `<article class="property-card"><div class="property-img">${image}<span class="type-badge">${escapeHtml(label)}</span></div><div class="property-body"><span class="tag">FEATURED LISTING</span><h3>${escapeHtml(title)}</h3><p class="location">⌖ ${escapeHtml(item.location||'')}</p><p class="price">${money(item.selling_price)}${pricePer==null?'':`<span class="price-per">${money(pricePer)} per sqm</span>`}</p><p class="details">
-  Land area: ${area(item.land_area)}<br>
-  Building area: ${area(item.building_floor_area)}
-</p>
-    }
-    function render(){
-      document.querySelector('#count').textContent=`${total} ${total===1?'property':'properties'} available`;
-      grid.innerHTML=listings.length?listings.map(renderCard).join():'<p class="no-results">No properties match your search. Try adjusting your filters.</p>';
-      const pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
-      const pager=document.querySelector('#pager');pager.hidden=total<=PAGE_SIZE;
-      document.querySelector('#prev').disabled=page===0;document.querySelector('#next').disabled=page>=pages-1;
-      document.querySelector('#pageLabel').textContent=`Page ${page+1} of ${pages}`;
-    }
-    async function load(){
-      grid.innerHTML='<p class="no-results">Loading properties…</p>';
-      const params=new URLSearchParams(new FormData(form));params.set('action','properties');params.set('limit',PAGE_SIZE);params.set('offset',page*PAGE_SIZE);
-      try{
-        const response=await fetch(`${API}?${params}`);const raw=await response.text();let result;
-        try{result=JSON.parse(raw);}catch{throw new Error(raw.trimStart().startsWith('<?php')?'PHP is being served as text. Open this page through XAMPP at http://localhost/property_browser/properties.html, not through Live Server or a file:// URL.':'The API returned a non-JSON response. Open the page through XAMPP Apache and check the API URL.');}
-        if(!response.ok||!result.success)throw new Error(result.message||'Unable to retrieve properties.');
-        listings=result.data?.items||[];total=Number(result.data?.total||0);render();
-      }catch(error){
-        document.querySelector('#count').textContent='Listings are temporarily unavailable';
-        grid.innerHTML=`<p class="browser-error">${escapeHtml(error.message||'Could not connect to the property database. Check Apache, MySQL, and the SQL setup.')}</p>`;
-        document.querySelector('#pager').hidden=true;
-      }
-    }
-    form.addEventListener('submit',event=>{event.preventDefault();page=0;load();});
-    document.querySelector('#prev').addEventListener('click',()=>{if(page>0){page--;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
-    document.querySelector('#next').addEventListener('click',()=>{if((page+1)*PAGE_SIZE<total){page++;load();window.scrollTo({top:document.querySelector('#available-properties').offsetTop,behavior:'smooth'});}});
-    
-});
 
-/* Close sidebar after navigation on mobile */
-sidebar.querySelectorAll('.nav-link').forEach(link => {
-
-    link.addEventListener('click', () => {
-
-        if (window.innerWidth <= 900) {
-            sidebar.classList.remove('open');
-            menuBtn.setAttribute('aria-expanded', 'false');
-        }
-
-    });
-  
-    document.querySelector('#year').textContent=new Date().getFullYear();
-    load();
-  </script>
-  <script src="script.js"></script>
-  <script>
 
 /* =================================
-   PROFESSIONAL UPDATES API SLIDESHOW
+   SIDEBAR NAVIGATION
 ================================= */
 
 (function () {
 
-  const API_URL =
-    "https://spartan-crest-property-api.berinoyer.workers.dev/api/professional-updates";
+  const sidebar = document.getElementById("sidebar");
+  const menuBtn = document.getElementById("menuBtn");
 
-  const image = document.getElementById("updatesImage");
-  const caption = document.getElementById("updatesCaption");
-  const counter = document.getElementById("updatesCounter");
-  const previous = document.getElementById("updatesPrev");
-  const next = document.getElementById("updatesNext");
-  const status = document.getElementById("updatesStatus");
+  if (sidebar) {
 
-  if (!image || !caption || !counter || !previous || !next) {
-    return;
+    sidebar.querySelectorAll(".nav-link").forEach(link => {
+
+      link.addEventListener("click", function () {
+
+        if (window.innerWidth <= 900) {
+
+          sidebar.classList.remove("open");
+
+          if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+
+        }
+
+      });
+
+    });
+
   }
-
-  let updates = [];
-  let currentIndex = 0;
-  let slideshow = null;
-
-  function showUpdate(index) {
-
-    if (!updates.length) return;
-
-    currentIndex = (index + updates.length) % updates.length;
-
-    const item = updates[currentIndex];
-
-    image.style.opacity = "0";
-
-    const newImage = new Image();
-
-    newImage.onload = function () {
-      image.src = item.image_path;
-      image.alt = item.caption || "SPARTAN CREST professional activity";
-      caption.textContent = item.caption || "Professional Activity";
-      counter.textContent =
-        `${currentIndex + 1} / ${updates.length}`;
-
-      image.style.opacity = "1";
-    };
-
-    newImage.onerror = function () {
-      caption.textContent = "Unable to load this photo.";
-      image.style.opacity = "1";
-    };
-
-    newImage.src = item.image_path;
-
-    previous.disabled = updates.length < 2;
-    next.disabled = updates.length < 2;
-  }
-
-  function startSlideshow() {
-
-    clearInterval(slideshow);
-
-    if (updates.length > 1) {
-      slideshow = setInterval(function () {
-        showUpdate(currentIndex + 1);
-      }, 5000);
-    }
-  }
-
-  async function loadProfessionalUpdates() {
-
-    try {
-
-      status.textContent = "Loading professional updates...";
-
-      const response = await fetch(API_URL);
-
-      if (!response.ok) {
-        throw new Error("Unable to retrieve professional updates.");
-      }
-
-      const result = await response.json();
-
-      if (!result.success) {
-        throw new Error(result.message || "Gallery loading failed.");
-      }
-
-      updates = (result.data || []).filter(
-        item => item.image_path
-      );
-
-      if (!updates.length) {
-
-        caption.textContent = "No professional updates available yet.";
-        counter.textContent = "0 / 0";
-        status.textContent = "";
-
-        previous.disabled = true;
-        next.disabled = true;
-
-        return;
-      }
-
-      status.textContent = "";
-
-      showUpdate(0);
-      startSlideshow();
-
-    } catch (error) {
-
-      caption.textContent = "Professional updates are temporarily unavailable.";
-      counter.textContent = "0 / 0";
-      status.textContent = error.message;
-
-    }
-  }
-
-  previous.addEventListener("click", function () {
-    showUpdate(currentIndex - 1);
-    startSlideshow();
-  });
-
-  next.addEventListener("click", function () {
-    showUpdate(currentIndex + 1);
-    startSlideshow();
-  });
-
-  loadProfessionalUpdates();
 
 })();
 
-</script>
+
+/* =================================
+   FOOTER YEAR
+================================= */
+
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+</srcript>
 </body>
 </html>
